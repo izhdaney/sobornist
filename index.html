@@ -1,1301 +1,400 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="uk">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.1">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000; min-height: 16.0px}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000}
-    span.s1 {font-kerning: none}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ланцюг Єдності 🇺🇦</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#e8f4ff,#fff6d8);
+ color:#17334d;
+}
+header{text-align:center;padding:25px 12px}
+h1{color:#0755a2;font-size:clamp(30px,5vw,55px);margin:0}
+header p{font-size:19px}
+.panel{
+ max-width:850px;margin:20px auto;padding:22px;
+ background:white;border-radius:18px;
+ box-shadow:0 8px 25px #12345620;
+}
+input,textarea,button{font:inherit;width:100%;padding:12px;margin:6px 0;border-radius:9px}
+input,textarea{border:1px solid #bdcede}
+textarea{min-height:90px}
+button{border:0;background:#0755a2;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#1676c9}
+.secondary{background:#ffd43b;color:#493600}
+.hidden{display:none!important}
+#display{text-align:center;min-height:100vh;overflow:hidden}
+.ribbon{
+ position:relative;height:115px;margin-top:15px;
+}
+.ribbon svg{width:110%;height:150px;position:absolute;left:-5%;top:0}
+.track{
+ position:relative;display:flex;justify-content:center;
+ align-items:flex-start;gap:22px;flex-wrap:wrap;
+ padding:75px 15px 35px;
+}
+.card{
+ position:relative;width:clamp(135px,17vw,205px);
+ aspect-ratio:9/13;background:#fffdf7;padding:9px;
+ border-radius:5px;
+ box-shadow:0 8px 20px #001c3c40;
+ transform-origin:50% -20px;
+ animation:swing 4s ease-in-out infinite;
+}
+.card:nth-child(even){animation-delay:-1.5s}
+.card:before{
+ content:"";position:absolute;z-index:2;
+ top:-18px;left:50%;transform:translateX(-50%);
+ width:27px;height:43px;border-radius:5px;
+ background:linear-gradient(90deg,#1764b5 50%,#ffd43b 50%);
+ box-shadow:0 3px 5px #0004;
+}
+.card img{width:100%;height:68%;object-fit:cover}
+.card strong{display:block;color:#0755a2;margin-top:9px;font-size:14px}
+.card p{font-size:12px;line-height:1.35;margin:5px 0}
+@keyframes swing{
+ 0%,100%{transform:rotate(-1.5deg)}
+ 50%{transform:rotate(1.5deg)}
+}
+.admin-list{margin-top:20px}
+.item{display:flex;gap:12px;border-bottom:1px solid #ddd;padding:12px 0}
+.item img{width:65px;height:85px;object-fit:cover}
+.item div{flex:1}
+.item button{width:auto;padding:8px 12px}
+#qr{display:flex;justify-content:center;margin:15px}
+.status{padding:10px;background:#e9f4ff;border-radius:8px;margin:10px 0}
+@media(max-width:600px){
+ .track{gap:12px}
+ .card{width:27vw}
+ .panel{margin:12px;padding:15px}
+}
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p2"><span class="s1">&lt;html lang="uk"&gt;</span></p>
-<p class="p2"><span class="s1">&lt;head&gt;</span></p>
-<p class="p2"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p2"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
-<p class="p2"><span class="s1">&lt;title&gt;Ланцюг Єдності 🇺🇦&lt;/title&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"&gt;&lt;/script&gt;</span></p>
-<p class="p2"><span class="s1">&lt;script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"&gt;&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;style&gt;</span></p>
-<p class="p2"><span class="s1">:root {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>--blue: #0755a2;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>--blue2: #1676c9;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>--yellow: #ffd43b;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>--ink: #17334d;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>--paper: #fffdf7;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">* { box-sizing: border-box; }</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">body {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-family: Arial, sans-serif;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: var(--ink);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background:</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>radial-gradient(circle at 15% 15%, #fff 0, transparent 35%),</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>linear-gradient(135deg, #eaf5ff, #fff8dc);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>min-height: 100vh;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">button, input, textarea { font: inherit; }</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">button {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 10px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 11px 17px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>cursor: pointer;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-weight: 700;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>transition: .2s;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">button:hover { transform: translateY(-2px); }</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.primary {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: white;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: var(--blue);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.yellow {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: #493600;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: var(--yellow);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.secondary {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: var(--blue);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: #e7f2ff;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.danger {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: white;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: #c73535;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">input, textarea {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: 100%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 12px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border: 1px solid #c9d8e5;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 9px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>outline: none;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: white;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">input:focus, textarea:focus {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-color: var(--blue2);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>box-shadow: 0 0 0 3px #1676c922;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">textarea {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>min-height: 95px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>resize: vertical;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.hidden { display: none !important; }</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">header {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 22px 15px 10px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>text-align: center;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">header h1 {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: var(--blue);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: clamp(27px, 5vw, 48px);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>text-shadow: 1px 2px 0 white;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">header p {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 9px 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: clamp(14px, 2vw, 19px);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.panel {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: min(950px, calc(100% - 28px));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 20px auto;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 22px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: #ffffffed;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border: 1px solid #dce8f1;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 18px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>box-shadow: 0 8px 28px #16446b15;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.panel h2 {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin-top: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: var(--blue);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.field {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 13px 0;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.field label {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: block;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin-bottom: 6px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-weight: 700;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.row {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: flex;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>flex-wrap: wrap;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>gap: 10px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>align-items: center;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.row &gt; * { flex: 1; }</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.status {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 9px 12px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 8px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: #edf5fc;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: 13px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>overflow-wrap: anywhere;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.status.ok { background: #e4f8e9; color: #17672a; }</span></p>
-<p class="p2"><span class="s1">.status.bad { background: #ffebeb; color: #9a2424; }</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">#display {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>min-height: 100vh;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>overflow: hidden;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>text-align: center;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.display-heading {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>position: relative;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>z-index: 4;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 25px 12px 0;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.display-heading h1 {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: var(--blue);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: clamp(30px, 5vw, 62px);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>text-shadow: 0 2px white, 0 4px 12px #16446b22;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.display-heading p {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: clamp(15px, 2vw, 23px);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 9px 0;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.unity-gallery {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>position: relative;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: 100%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>min-height: 490px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 0 20px 35px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>overflow: hidden;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.unity-ribbon {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>position: absolute;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>top: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>left: -2%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: 104%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>height: 150px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>z-index: 1;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>pointer-events: none;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>filter: drop-shadow(0 7px 5px #092f6233);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.unity-ribbon svg {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: 100%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>height: 100%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>overflow: visible;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.cards-track {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>position: relative;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>z-index: 2;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: flex;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>justify-content: center;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>align-items: flex-start;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>gap: clamp(10px, 2vw, 25px);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding-top: 100px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>min-height: 440px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>transition: opacity .45s ease, transform .45s ease;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.cards-track.changing {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>opacity: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>transform: translateY(12px);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.chain-card {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>position: relative;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>flex: 0 0 auto;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: clamp(125px, 15vw, 210px);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>aspect-ratio: 9 / 13;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: var(--paper);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 5px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 9px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>box-shadow: 0 8px 20px #001c3c38, 0 2px 5px #0002;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>transform-origin: 50% -20px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>animation: gentleSwing 4.5s ease-in-out infinite;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.chain-card:nth-child(2n) { animation-delay: -.8s; }</span></p>
-<p class="p2"><span class="s1">.chain-card:nth-child(3n) { animation-delay: -1.7s; }</span></p>
-<p class="p2"><span class="s1">.chain-card:nth-child(4n) { animation-delay: -2.4s; }</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.chain-card::before {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>content: "";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>position: absolute;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>z-index: 5;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>top: -19px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>left: 50%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>transform: translateX(-50%);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: 27px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>height: 43px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 5px 5px 7px 7px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: linear-gradient(</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>90deg,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>#1764b5 0%, #348bdc 48%,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>#ffdb45 50%, #ffc928 100%</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border: 1px solid #00285544;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>box-shadow: 0 3px 5px #0003;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.chain-card img {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: block;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: 100%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>height: 68%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>object-fit: cover;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 3px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: #e8edf2;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.card-author {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin-top: 9px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: #15518b;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: clamp(11px, 1vw, 14px);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-weight: 800;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>text-align: center;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>overflow: hidden;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>text-overflow: ellipsis;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>white-space: nowrap;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.card-caption {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin-top: 5px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: #343434;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: clamp(10px, .9vw, 13px);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>line-height: 1.35;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>text-align: center;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>overflow: hidden;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: -webkit-box;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>-webkit-line-clamp: 3;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>-webkit-box-orient: vertical;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">@keyframes gentleSwing {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>0%, 100% { transform: rotate(-1.5deg); }</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>50% { transform: rotate(1.5deg); }</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.empty-message {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>position: relative;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>z-index: 2;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 50px 20px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: #32618a;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: 20px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.display-footer {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 10px 15px 30px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: #22527d;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: 14px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">#adminPanel { max-width: 1100px; }</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.admin-grid {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: grid;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>gap: 16px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.admin-section {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 16px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 13px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: #f4f8fc;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border: 1px solid #dce8f1;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.admin-section h3 {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin-top: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: var(--blue);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.submission {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: flex;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>gap: 12px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 12px 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-bottom: 1px solid #dce5ed;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>align-items: flex-start;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.submission img {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: 65px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>height: 85px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>object-fit: cover;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 5px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.submission-info {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>min-width: 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>flex: 1;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>overflow-wrap: anywhere;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.submission-actions {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: flex;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>flex-wrap: wrap;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>gap: 6px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin-top: 8px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">.submission-actions button {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 7px 10px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: 12px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">#qrBox {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: flex;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>justify-content: center;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>align-items: center;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>min-height: 180px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 12px 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>background: white;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 10px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">#qrBox img, #qrBox canvas {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>max-width: 100%;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">#joinPage {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>width: min(540px, calc(100% - 24px));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin: 35px auto;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">#photoPreview {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>max-width: 100%;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>max-height: 220px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>display: block;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>margin-top: 10px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>border-radius: 10px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">footer {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>text-align: center;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>padding: 20px;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: #54718b;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>font-size: 13px;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">@media (max-width: 700px) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.cards-track { gap: 12px; padding-top: 90px; }</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.chain-card { width: min(27vw, 170px); }</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.unity-gallery { min-height: 380px; }</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.panel { padding: 15px; }</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">@media (prefers-reduced-motion: reduce) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.chain-card { animation: none; }</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>.cards-track { transition: none; }</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p2"><span class="s1">&lt;/style&gt;</span></p>
-<p class="p2"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;body&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;!-- DISPLAY MODE --&gt;</span></p>
-<p class="p2"><span class="s1">&lt;div id="display" class="hidden"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="display-heading"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1 id="displayTitle"&gt;Ланцюг Єдності 🇺🇦&lt;/h1&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;p id="displaySubtitle"&gt;Єднаємо Україну серцями!&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;section class="unity-gallery"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="unity-ribbon"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;svg viewBox="0 0 1440 150" preserveAspectRatio="none"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;defs&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;linearGradient id="blueRibbon" x1="0" y1="0" x2="0" y2="1"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;stop offset="0%" stop-color="#348bdc"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;stop offset="50%" stop-color="#1764b5"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;stop offset="100%" stop-color="#0b4388"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/linearGradient&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;linearGradient id="yellowRibbon" x1="0" y1="0" x2="0" y2="1"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;stop offset="0%" stop-color="#ffe98a"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;stop offset="50%" stop-color="#ffc928"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;stop offset="100%" stop-color="#d99a08"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/linearGradient&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/defs&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;path d="M0 45 Q360 125 720 65 T1440 55"</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>fill="none" stroke="#092f62" stroke-width="23" opacity=".22"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;path d="M0 35 Q360 115 720 55 T1440 45"</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>fill="none" stroke="url(#blueRibbon)" stroke-width="19"</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>stroke-linecap="round"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;path d="M0 48 Q360 128 720 68 T1440 58"</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>fill="none" stroke="url(#yellowRibbon)" stroke-width="9"</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>stroke-linecap="round"/&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/svg&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="cards-track" id="cardsTrack"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="display-footer"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;span id="displayCount"&gt;0&lt;/span&gt; учасників творять нашу єдність 💙💛</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;!-- ADMIN MODE --&gt;</span></p>
-<p class="p2"><span class="s1">&lt;div id="adminPanel" class="panel hidden"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;h2&gt;Панель організатора 🇺🇦&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="status" id="connectionStatus"&gt;Підключення...&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="admin-grid" style="margin-top:16px"&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section class="admin-section"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;Налаштування екрана&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label&gt;Заголовок&lt;/label&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="titleInput" value="Ланцюг Єдності 🇺🇦"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label&gt;Підзаголовок&lt;/label&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="subtitleInput" value="Єднаємо Україну серцями!"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label&gt;Кількість карток на екрані&lt;/label&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="pageSizeInput" type="number" min="1" max="8" value="5"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label&gt;Швидкість перемикання (секунд)&lt;/label&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="pageIntervalInput" type="number" min="3" max="60" value="7"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="primary" id="saveSettings"&gt;Зберегти налаштування&lt;/button&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section class="admin-section"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;Посилання для учасників&lt;/h3&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p&gt;Відкрийте це посилання на телефонах учасників.&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="field"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="joinUrl" readonly&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="primary" id="copyJoin"&gt;Копіювати посилання&lt;/button&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="secondary" id="showQR"&gt;Показати QR&lt;/button&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="qrBox"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="status" id="peerStatus"&gt;Очікування підключення...&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section class="admin-section"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;Модерація&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input id="autoPublish" type="checkbox" style="width:auto"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>Автоматично публікувати нові картки</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/label&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p&gt;Картки, які очікують підтвердження: &lt;b id="pendingCount"&gt;0&lt;/b&gt;&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p&gt;Опубліковано: &lt;b id="publishedCount"&gt;0&lt;/b&gt;&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="secondary" id="publishAll"&gt;Опублікувати всі очікувані&lt;/button&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;section class="admin-section"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;Керування&lt;/h3&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="secondary" id="openDisplay"&gt;Відкрити екран&lt;/button&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="danger" id="clearAll"&gt;Очистити всі картки&lt;/button&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p style="font-size:12px;color:#60778b"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>Не закривайте вкладку організатора, поки учасники надсилають картки.</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;section class="admin-section" style="margin-top:18px"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h3&gt;Очікують модерації&lt;/h3&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="pendingList"&gt;Поки що немає нових карток.&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;section class="admin-section" style="margin-top:18px"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h3&gt;Опубліковані картки&lt;/h3&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="publishedList"&gt;Поки що немає карток.&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</span></p>
-<p class="p2"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;!-- JOIN MODE --&gt;</span></p>
-<p class="p2"><span class="s1">&lt;div id="joinPage" class="panel hidden"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;h2&gt;Додай свою ланку єдності 💙💛&lt;/h2&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;p&gt;Напиши побажання Україні та додай фото.&lt;/p&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;form id="joinForm"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="field"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;Твоє ім'я&lt;/label&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input id="participantName" maxlength="40" required placeholder="Як тебе звати?"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="field"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;Побажання Україні&lt;/label&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;textarea id="participantMessage" maxlength="180" required</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>placeholder="Напиши кілька теплих слів Україні..."&gt;&lt;/textarea&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="field"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;Твоє фото&lt;/label&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input id="participantPhoto" type="file" accept="image/*" required&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;img id="photoPreview" class="hidden" alt="Попередній перегляд"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="primary" id="submitButton" type="submit" style="width:100%"&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>Надіслати картку 💙💛</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/form&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="joinResult" class="status hidden" style="margin-top:15px"&gt;&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;footer&gt;Разом ми — Україна 💙💛&lt;/footer&gt;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">&lt;script&gt;</span></p>
-<p class="p2"><span class="s1">(() =&gt; {</span></p>
-<p class="p2"><span class="s1">"use strict";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- CONFIG ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">const params = new URLSearchParams(location.search);</span></p>
-<p class="p2"><span class="s1">const mode = params.get("mode") || "admin";</span></p>
-<p class="p2"><span class="s1">const room = (params.get("room") || "unity-day").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">const STORAGE_KEY = "unity_chain_" + room;</span></p>
-<p class="p2"><span class="s1">const CHANNEL_NAME = "unity_chain_channel_" + room;</span></p>
-<p class="p2"><span class="s1">const HOST_ID = "unity-chain-" + room;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">const DEFAULT_STATE = {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>title: "Ланцюг Єдності 🇺🇦",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>subtitle: "Єднаємо Україну серцями!",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>pageSize: 5,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>pageInterval: 7,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>autoPublish: false,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>pending: [],</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>published: []</span></p>
-<p class="p2"><span class="s1">};</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">let state = loadState();</span></p>
-<p class="p2"><span class="s1">let peer = null;</span></p>
-<p class="p2"><span class="s1">let hostConnection = null;</span></p>
-<p class="p2"><span class="s1">let displayConnections = [];</span></p>
-<p class="p2"><span class="s1">let pageTimer = null;</span></p>
-<p class="p2"><span class="s1">let currentPage = 0;</span></p>
-<p class="p2"><span class="s1">let selectedPhoto = null;</span></p>
-<p class="p2"><span class="s1">let lastSubmissionTime = 0;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">const channel = ("BroadcastChannel" in window)</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>? new BroadcastChannel(CHANNEL_NAME)</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>: null;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function loadState() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>try {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return saved ? { ...DEFAULT_STATE, ...saved } : structuredClone(DEFAULT_STATE);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>} catch {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return structuredClone(DEFAULT_STATE);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function saveState() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(state));</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function makeId() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function safeText(value, max = 180) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return String(value || "").trim().slice(0, max);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function escapeHtml(value) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return String(value).replace(/[&amp;&lt;&gt;"']/g, char =&gt; ({</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>"&amp;": "&amp;amp;",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>"&lt;": "&amp;lt;",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>"&gt;": "&amp;gt;",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>'"': "&amp;quot;",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>"'": "&amp;#039;"</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>})[char]);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function notify(message) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>alert(message);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- BAD WORD FILTER ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">const forbiddenWords = [</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"хуй", "пизд", "бляд", "сука", "мудак",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>"нахуй", "ебать", "f u c k", "shit"</span></p>
-<p class="p2"><span class="s1">];</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function containsBadWords(text) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const normalized = text.toLowerCase().replace(/[\s.,!?_*#-]/g, "");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return forbiddenWords.some(word =&gt;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>normalized.includes(word.replace(/\s/g, ""))</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- STATE SYNC ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function broadcastState() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>saveState();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (channel) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>channel.postMessage({</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>type: "STATE",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>state</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>displayConnections.forEach(conn =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (conn.open) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>conn.send({ type: "STATE", state });</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function receiveState(newState) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!newState) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state = {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>...DEFAULT_STATE,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>...newState</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (mode === "display") {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>renderDisplay();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- PEER CONNECTION ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function setConnectionStatus(text, good = true) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const el = document.getElementById("connectionStatus");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const peerEl = document.getElementById("peerStatus");</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (el) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>el.textContent = text;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>el.className = "status " + (good ? "ok" : "bad");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (peerEl) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>peerEl.textContent = text;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function initAdminPeer() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!window.Peer) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>setConnectionStatus("PeerJS не завантажився. Перевірте підключення до інтернету.", false);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>peer = new Peer(HOST_ID);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>peer.on("open", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>setConnectionStatus("Організатор онлайн. Очікуємо учасників.", true);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>peer.on("connection", conn =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>displayConnections.push(conn);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>conn.on("open", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>conn.send({ type: "STATE", state });</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>conn.on("data", data =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>if (data &amp;&amp; data.type === "SUBMIT") {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>receiveSubmission(data.item);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>conn.on("close", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>displayConnections = displayConnections.filter(item =&gt; item !== conn);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>peer.on("error", err =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>setConnectionStatus("Помилка PeerJS: " + err.type, false);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function connectToAdmin() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!window.Peer) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>peer = new Peer();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>peer.on("open", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>hostConnection = peer.connect(HOST_ID, { reliable: true });</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>hostConnection.on("open", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>hostConnection.send({ type: "HELLO" });</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>hostConnection.on("data", data =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>if (data &amp;&amp; data.type === "STATE") {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>receiveState(data.state);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>hostConnection.on("error", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>showJoinError("Не вдалося зв'язатися з організатором.");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>peer.on("error", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>showJoinError("Організатор поки недоступний. Спробуйте пізніше.");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- SUBMISSIONS ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function receiveSubmission(item) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!item || !item.name || !item.message || !item.photo) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>item.name = safeText(item.name, 40);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>item.message = safeText(item.message, 180);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (containsBadWords(item.name + " " + item.message)) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const exists = [...state.pending, ...state.published]</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>.some(entry =&gt; entry.id === item.id);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (exists) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (state.autoPublish) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>state.published.unshift(item);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>} else {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>state.pending.unshift(item);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>broadcastState();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>renderAdmin();</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function sendSubmission(item) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>// Local browser sync</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (channel) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>channel.postMessage({</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>type: "SUBMISSION",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>item</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>// Remote devices</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (hostConnection &amp;&amp; hostConnection.open) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>hostConnection.send({</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>type: "SUBMIT",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>item</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return true;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return false;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">if (channel) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>channel.onmessage = event =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const data = event.data || {};</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (data.type === "STATE") {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>receiveState(data.state);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (data.type === "SUBMISSION" &amp;&amp; mode === "admin") {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>receiveSubmission(data.item);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- DISPLAY ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function createCard(item) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const card = document.createElement("article");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>card.className = "chain-card";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const img = document.createElement("img");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>img.src = item.photo;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>img.alt = "Фото учасника";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const author = document.createElement("div");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>author.className = "card-author";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>author.textContent = item.name || "Учасник";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const caption = document.createElement("div");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>caption.className = "card-caption";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>caption.textContent = item.message || "";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>card.append(img, author, caption);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return card;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function renderDisplay() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("displayTitle").textContent = state.title;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("displaySubtitle").textContent = state.subtitle;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const track = document.getElementById("cardsTrack");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const cards = state.published || [];</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("displayCount").textContent = cards.length;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>track.innerHTML = "";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!cards.length) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const empty = document.createElement("div");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>empty.className = "empty-message";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>empty.textContent = "Тут з'являться ваші ланки єдності 💙💛";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>track.appendChild(empty);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const size = Math.max(1, Math.min(8, Number(state.pageSize) || 5));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const totalPages = Math.ceil(cards.length / size);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>currentPage = currentPage % totalPages;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const start = currentPage * size;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const pageCards = cards.slice(start, start + size);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>pageCards.forEach(item =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>track.appendChild(createCard(item));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function startCarousel() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>clearInterval(pageTimer);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>pageTimer = setInterval(() =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (state.published.length &lt;= state.pageSize) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const track = document.getElementById("cardsTrack");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (!track) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>track.classList.add("changing");</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>setTimeout(() =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>const size = Math.max(1, Number(state.pageSize) || 5);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>const totalPages = Math.ceil(state.published.length / size);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>currentPage = (currentPage + 1) % totalPages;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>renderDisplay();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>track.classList.remove("changing");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}, 450);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}, Math.max(3, Number(state.pageInterval) || 7) * 1000);</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- ADMIN RENDER ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function renderAdmin() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const pendingList = document.getElementById("pendingList");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const publishedList = document.getElementById("publishedList");</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!pendingList || !publishedList) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("pendingCount").textContent = state.pending.length;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("publishedCount").textContent = state.published.length;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>pendingList.innerHTML = "";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>publishedList.innerHTML = "";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!state.pending.length) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>pendingList.textContent = "Поки що немає нових карток.";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!state.published.length) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>publishedList.textContent = "Поки що немає карток.";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.pending.forEach(item =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>pendingList.appendChild(createAdminItem(item, true));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.published.forEach(item =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>publishedList.appendChild(createAdminItem(item, false));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function createAdminItem(item, isPending) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const wrapper = document.createElement("div");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>wrapper.className = "submission";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const img = document.createElement("img");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>img.src = item.photo;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>img.alt = "";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const info = document.createElement("div");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>info.className = "submission-info";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const name = document.createElement("strong");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>name.textContent = item.name;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const message = document.createElement("p");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>message.textContent = item.message;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const actions = document.createElement("div");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>actions.className = "submission-actions";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (isPending) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const approve = document.createElement("button");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>approve.className = "primary";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>approve.textContent = "Опублікувати";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>approve.onclick = () =&gt; approveItem(item.id);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>actions.appendChild(approve);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const remove = document.createElement("button");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>remove.className = "danger";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>remove.textContent = "Видалити";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>remove.onclick = () =&gt; deleteItem(item.id, isPending);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>actions.appendChild(remove);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>info.append(name, message, actions);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>wrapper.append(img, info);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return wrapper;</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function approveItem(id) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const index = state.pending.findIndex(item =&gt; item.id === id);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (index &lt; 0) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const [item] = state.pending.splice(index, 1);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.published.unshift(item);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>broadcastState();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>renderAdmin();</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function deleteItem(id, isPending) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const list = isPending ? state.pending : state.published;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const index = list.findIndex(item =&gt; item.id === id);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (index &gt;= 0) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>list.splice(index, 1);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>broadcastState();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>renderAdmin();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- PHOTO COMPRESSION ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function compressImage(file) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return new Promise((resolve, reject) =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (!file || !file.type.startsWith("image/")) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>reject(new Error("Оберіть файл зображення."));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>return;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const reader = new FileReader();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>reader.onload = () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>const image = new Image();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>image.onload = () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const maxSide = 380;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const scale = Math.min(1, maxSide / Math.max(image.width, image.height));</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const canvas = document.createElement("canvas");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>canvas.width = Math.max(1, Math.round(image.width * scale));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>canvas.height = Math.max(1, Math.round(image.height * scale));</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>const ctx = canvas.getContext("2d");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>ctx.drawImage(image, 0, 0, canvas.width, canvas.height);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>resolve(canvas.toDataURL("image/jpeg", 0.7));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>image.onerror = () =&gt; reject(new Error("Не вдалося прочитати фото."));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>image.src = reader.result;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>reader.onerror = () =&gt; reject(new Error("Помилка читання файлу."));</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>reader.readAsDataURL(file);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- JOIN FORM ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function showJoinError(message) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const result = document.getElementById("joinResult");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!result) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>result.textContent = message;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>result.className = "status bad";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>result.classList.remove("hidden");</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function showJoinSuccess(message) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const result = document.getElementById("joinResult");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>result.textContent = message;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>result.className = "status ok";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>result.classList.remove("hidden");</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("participantPhoto").addEventListener("change", async event =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const file = event.target.files[0];</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!file) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>try {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>selectedPhoto = await compressImage(file);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const preview = document.getElementById("photoPreview");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>preview.src = selectedPhoto;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>preview.classList.remove("hidden");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>} catch (error) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>showJoinError(error.message);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("joinForm").addEventListener("submit", async event =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>event.preventDefault();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const now = Date.now();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (now - lastSubmissionTime &lt; 30000) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>showJoinError("Зачекайте 30 секунд перед наступним надсиланням.");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const name = safeText(document.getElementById("participantName").value, 40);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const message = safeText(document.getElementById("participantMessage").value, 180);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!name || !message || !selectedPhoto) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>showJoinError("Заповніть усі поля та додайте фото.");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (containsBadWords(name + " " + message)) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>showJoinError("Будь ласка, змініть текст побажання.");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const item = {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>id: makeId(),</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>name,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>message,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>photo: selectedPhoto,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>createdAt: Date.now()</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const button = document.getElementById("submitButton");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>button.disabled = true;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>button.textContent = "Надсилання...";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const sent = sendSubmission(item);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (sent) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>lastSubmissionTime = now;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>showJoinSuccess("Дякуємо! Твою картку надіслано організатору 💙💛");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("joinForm").reset();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("photoPreview").classList.add("hidden");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>selectedPhoto = null;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>} else {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>showJoinError("Немає з'єднання з організатором. Перевірте, чи він відкрив панель управління.");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>button.disabled = false;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>button.textContent = "Надіслати картку 💙💛";</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- ADMIN SETTINGS ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("saveSettings").addEventListener("click", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.title = safeText(document.getElementById("titleInput").value, 100)</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>|| DEFAULT_STATE.title;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.subtitle = safeText(document.getElementById("subtitleInput").value, 150)</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>|| DEFAULT_STATE.subtitle;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.pageSize = Math.max(1, Math.min(8,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>Number(document.getElementById("pageSizeInput").value) || 5));</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.pageInterval = Math.max(3, Math.min(60,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>Number(document.getElementById("pageIntervalInput").value) || 7));</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.autoPublish = document.getElementById("autoPublish").checked;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>broadcastState();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>renderAdmin();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>notify("Налаштування збережено!");</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("autoPublish").addEventListener("change", event =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.autoPublish = event.target.checked;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>broadcastState();</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("publishAll").addEventListener("click", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.published.unshift(...state.pending);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.pending = [];</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>broadcastState();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>renderAdmin();</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("clearAll").addEventListener("click", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (!confirm("Ви впевнені, що хочете видалити всі картки?")) return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.pending = [];</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>state.published = [];</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>currentPage = 0;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>broadcastState();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>renderAdmin();</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("openDisplay").addEventListener("click", () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const url = new URL(location.href);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>url.searchParams.set("mode", "display");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>url.searchParams.set("room", room);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>window.open(url.toString(), "_blank");</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- QR CODE ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function getJoinUrl() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const url = new URL(location.href);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>url.searchParams.set("mode", "join");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>url.searchParams.set("room", room);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return url.toString();</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function renderQR() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const box = document.getElementById("qrBox");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const url = getJoinUrl();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("joinUrl").value = url;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>box.innerHTML = "";</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (window.QRCode) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>new QRCode(box, {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>text: url,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>width: 180,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>height: 180,</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>colorDark: "#0755a2",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>colorLight: "#ffffff",</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>correctLevel: QRCode.CorrectLevel.M</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>} else {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>box.textContent = "QR-код недоступний. Скопіюйте посилання вище.";</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("showQR").addEventListener("click", renderQR);</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">document.getElementById("copyJoin").addEventListener("click", async () =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const url = getJoinUrl();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>try {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>await navigator.clipboard.writeText(url);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>notify("Посилання скопійовано!");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>} catch {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("joinUrl").select();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>notify("Скопіюйте посилання вручну.");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- MODE INIT ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">function init() {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (mode === "display") {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("display").classList.remove("hidden");</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>renderDisplay();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>startCarousel();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>// Display підключається до організатора</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>connectToAdmin();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>// Синхронізація між вкладками одного браузера</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>window.addEventListener("storage", event =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>if (event.key === STORAGE_KEY) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>receiveState(loadState());</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (mode === "join") {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("joinPage").classList.remove("hidden");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>connectToAdmin();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>// Admin mode</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("adminPanel").classList.remove("hidden");</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("titleInput").value = state.title;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("subtitleInput").value = state.subtitle;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("pageSizeInput").value = state.pageSize;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("pageIntervalInput").value = state.pageInterval;</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById("autoPublish").checked = state.autoPublish;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>renderAdmin();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>renderQR();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>initAdminPeer();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>window.addEventListener("storage", event =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (event.key === STORAGE_KEY) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>state = loadState();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>renderAdmin();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
-<p class="p2"><span class="s1">}</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">init();</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">/* ---------------- KEYBOARD SHORTCUT ---------------- */</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">// A або Ф — показати QR-код у панелі організатора</span></p>
-<p class="p2"><span class="s1">document.addEventListener("keydown", event =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (mode !== "admin") return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (event.key.toLowerCase() === "a" || event.key.toLowerCase() === "ф") {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>renderQR();</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">// Подвійний клік у верхньому лівому куті екрана відкриває панель</span></p>
-<p class="p2"><span class="s1">document.addEventListener("dblclick", event =&gt; {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (mode !== "display") return;</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>if (event.clientX &lt; 100 &amp;&amp; event.clientY &lt; 100) {</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const url = new URL(location.href);</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>url.searchParams.set("mode", "admin");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>window.open(url.toString(), "_blank");</span></p>
-<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
-<p class="p2"><span class="s1">});</span></p>
-<p class="p1"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1">})();</span></p>
-<p class="p2"><span class="s1">&lt;/script&gt;</span></p>
-<p class="p2"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p2"><span class="s1">&lt;/html&gt;</span></p>
+
+<!-- ГОЛОВНИЙ ЕКРАН -->
+<section id="display" class="hidden">
+ <header>
+  <h1 id="screenTitle">Ланцюг Єдності 🇺🇦</h1>
+  <p id="screenSubtitle">Єднаємо Україну серцями!</p>
+ </header>
+
+ <div class="ribbon">
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+   <path d="M0 45 Q360 125 720 65 T1440 55"
+    fill="none" stroke="#092f62" stroke-width="24" opacity=".2"/>
+   <path d="M0 35 Q360 115 720 55 T1440 45"
+    fill="none" stroke="#1764b5" stroke-width="19" stroke-linecap="round"/>
+   <path d="M0 48 Q360 128 720 68 T1440 58"
+    fill="none" stroke="#ffd43b" stroke-width="9" stroke-linecap="round"/>
+  </svg>
+ </div>
+ <div class="track" id="track"></div>
+ <p id="count">0 учасників 💙💛</p>
+</section>
+
+<!-- ПАНЕЛЬ АДМІНІСТРАТОРА -->
+<section id="admin" class="panel hidden">
+ <h2>Панель організатора 🇺🇦</h2>
+
+ <label>Заголовок</label>
+ <input id="title" value="Ланцюг Єдності 🇺🇦">
+
+ <label>Підзаголовок</label>
+ <input id="subtitle" value="Єднаємо Україну серцями!">
+
+ <label>Кількість карток на екрані</label>
+ <input id="pageSize" type="number" min="1" max="8" value="5">
+
+ <label>Інтервал перемикання (сек.)</label>
+ <input id="interval" type="number" min="3" max="60" value="7">
+
+ <button onclick="saveSettings()">Зберегти налаштування</button>
+ <button class="secondary" onclick="openDisplay()">Відкрити екран</button>
+
+ <hr>
+ <h3>Посилання для учасників</h3>
+ <input id="joinLink" readonly>
+ <button onclick="copyLink()">Копіювати посилання</button>
+ <div id="qr"></div>
+
+ <hr>
+ <h3>Модерація</h3>
+ <label><input id="auto" type="checkbox" style="width:auto"> Автоматична публікація</label>
+ <p>Очікують: <b id="pendingCount">0</b></p>
+ <p>Опубліковано: <b id="publishedCount">0</b></p>
+ <button onclick="approveAll()">Опублікувати всі</button>
+
+ <div class="admin-list">
+  <h3>Очікують підтвердження</h3>
+  <div id="pendingList"></div>
+ </div>
+ <div class="admin-list">
+  <h3>Опубліковані картки</h3>
+  <div id="publishedList"></div>
+ </div>
+ <button style="background:#b52b2b" onclick="clearAll()">Видалити всі картки</button>
+</section>
+
+<!-- ФОРМА УЧАСНИКА -->
+<section id="join" class="panel hidden">
+ <h2>Додай свою ланку єдності 💙💛</h2>
+ <form id="form">
+  <label>Твоє ім'я</label>
+  <input id="name" maxlength="40" required placeholder="Як тебе звати?">
+
+  <label>Побажання Україні</label>
+  <textarea id="message" maxlength="180" required placeholder="Напиши теплі слова Україні..."></textarea>
+
+  <label>Твоє фото</label>
+  <input id="photo" type="file" accept="image/*" required>
+  <img id="preview" style="display:none;max-width:100%;max-height:180px">
+
+  <button type="submit">Надіслати картку 💙💛</button>
+ </form>
+ <div id="result" class="status hidden"></div>
+</section>
+
+<script>
+const params=new URLSearchParams(location.search);
+const mode=params.get("mode")||"admin";
+const room=params.get("room")||"unity-day";
+const KEY="unity-"+room;
+let data=JSON.parse(localStorage.getItem(KEY)||'{"title":"Ланцюг Єдності 🇺🇦","subtitle":"Єднаємо Україну серцями!","pageSize":5,"interval":7,"auto":false,"pending":[],"published":[]}');
+let photoData="";
+let page=0;
+let timer=null;
+
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+}
+
+function render(){
+ if(mode==="display") renderDisplay();
+ if(mode==="admin") renderAdmin();
+}
+
+function compress(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const scale=Math.min(1,380/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",.7));
+   };
+   img.onerror=reject;
+   img.src=reader.result;
+  };
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+}
+
+document.getElementById("photo").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  photoData=await compress(file);
+  const preview=document.getElementById("preview");
+  preview.src=photoData;
+  preview.style.display="block";
+ }catch{
+  alert("Не вдалося завантажити фото");
+ }
+});
+
+document.getElementById("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!photoData){alert("Додайте фото");return}
+ const item={
+  id:Date.now(),
+  name:document.getElementById("name").value.trim(),
+  message:document.getElementById("message").value.trim(),
+  photo:photoData
+ };
+ if(data.auto)data.published.unshift(item);
+ else data.pending.unshift(item);
+ persist();
+ document.getElementById("result").textContent="Дякуємо! Картку додано.";
+ document.getElementById("result").classList.remove("hidden");
+ e.target.reset();
+ photoData="";
+ document.getElementById("preview").style.display="none";
+});
+
+function makeCard(item){
+ const card=document.createElement("article");
+ card.className="card";
+ const img=document.createElement("img");
+ img.src=item.photo;
+ const name=document.createElement("strong");
+ name.textContent=item.name;
+ const message=document.createElement("p");
+ message.textContent=item.message;
+ card.append(img,name,message);
+ return card;
+}
+
+function renderDisplay(){
+ document.getElementById("screenTitle").textContent=data.title;
+ document.getElementById("screenSubtitle").textContent=data.subtitle;
+ document.getElementById("count").textContent=data.published.length+" учасників 💙💛";
+ const track=document.getElementById("track");
+ track.innerHTML="";
+ if(!data.published.length){
+  track.textContent="Тут з'являться ваші картки єдності 💙💛";
+  return;
+ }
+ const size=Math.max(1,Number(data.pageSize)||5);
+ const pages=Math.ceil(data.published.length/size);
+ page%=pages;
+ data.published.slice(page*size,(page+1)*size).forEach(item=>track.append(makeCard(item)));
+}
+
+function startCarousel(){
+ clearInterval(timer);
+ timer=setInterval(()=>{
+  if(data.published.length>(Number(data.pageSize)||5)){
+   page++;
+   renderDisplay();
+  }
+ },Math.max(3,Number(data.interval)||7)*1000);
+}
+
+function renderAdmin(){
+ document.getElementById("title").value=data.title;
+ document.getElementById("subtitle").value=data.subtitle;
+ document.getElementById("pageSize").value=data.pageSize;
+ document.getElementById("interval").value=data.interval;
+ document.getElementById("auto").checked=data.auto;
+ document.getElementById("pendingCount").textContent=data.pending.length;
+ document.getElementById("publishedCount").textContent=data.published.length;
+ document.getElementById("pendingList").innerHTML="";
+ document.getElementById("publishedList").innerHTML="";
+ data.pending.forEach(item=>addAdminItem(item,true));
+ data.published.forEach(item=>addAdminItem(item,false));
+}
+
+function addAdminItem(item,isPending){
+ const box=document.createElement("div");
+ box.className="item";
+ const img=document.createElement("img");
+ img.src=item.photo;
+ const info=document.createElement("div");
+ const title=document.createElement("b");
+ title.textContent=item.name;
+ const message=document.createElement("p");
+ message.textContent=item.message;
+ info.append(title,message);
+ if(isPending){
+  const approve=document.createElement("button");
+  approve.textContent="Опублікувати";
+  approve.onclick=()=>approveOne(item.id);
+  info.append(approve);
+ }
+ const remove=document.createElement("button");
+ remove.textContent="Видалити";
+ remove.style.background="#b52b2b";
+ remove.onclick=()=>removeOne(item.id,isPending);
+ info.append(remove);
+ box.append(img,info);
+ document.getElementById(isPending?"pendingList":"publishedList").append(box);
+}
+
+function approveOne(id){
+ const index=data.pending.findIndex(x=>x.id===id);
+ if(index<0)return;
+ data.published.unshift(data.pending.splice(index,1)[0]);
+ persist();
+}
+
+function removeOne(id,isPending){
+ const key=isPending?"pending":"published";
+ data[key]=data[key].filter(x=>x.id!==id);
+ persist();
+}
+
+function approveAll(){
+ data.published.unshift(...data.pending);
+ data.pending=[];
+ persist();
+}
+
+function clearAll(){
+ if(!confirm("Видалити всі картки?"))return;
+ data.pending=[];
+ data.published=[];
+ page=0;
+ persist();
+}
+
+function saveSettings(){
+ data.title=document.getElementById("title").value;
+ data.subtitle=document.getElementById("subtitle").value;
+ data.pageSize=Math.max(1,Math.min(8,Number(document.getElementById("pageSize").value)||5));
+ data.interval=Math.max(3,Math.min(60,Number(document.getElementById("interval").value)||7));
+ data.auto=document.getElementById("auto").checked;
+ persist();
+ alert("Збережено!");
+}
+
+function openDisplay(){
+ const url=new URL(location.href);
+ url.searchParams.set("mode","display");
+ window.open(url.toString(),"_blank");
+}
+
+function makeJoinLink(){
+ const url=new URL(location.href);
+ url.searchParams.set("mode","join");
+ url.searchParams.set("room",room);
+ return url.toString();
+}
+
+function copyLink(){
+ const input=document.getElementById("joinLink");
+ input.select();
+ document.execCommand("copy");
+ alert("Посилання скопійовано");
+}
+
+function init(){
+ if(mode==="display"){
+  document.getElementById("display").classList.remove("hidden");
+  renderDisplay();
+  startCarousel();
+ }else if(mode==="join"){
+  document.getElementById("join").classList.remove("hidden");
+ }else{
+  document.getElementById("admin").classList.remove("hidden");
+  document.getElementById("joinLink").value=makeJoinLink();
+  renderAdmin();
+  if(window.QRCode){
+   new QRCode(document.getElementById("qr"),{text:makeJoinLink(),width:180,height:180});
+  }else{
+   document.getElementById("qr").textContent="QR-код недоступний. Скопіюйте посилання.";
+  }
+ }
+}
+
+window.addEventListener("storage",e=>{
+ if(e.key===KEY){
+  data=JSON.parse(e.newValue||"{}");
+  render();
+ }
+});
+
+init();
+</script>
 </body>
 </html>
