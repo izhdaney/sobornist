@@ -142,6 +142,34 @@
             animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
+        /* Ефектна поява нової ланки в центрі екрана перед підвішуванням */
+        @keyframes spotlightFlyIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(-8deg); }
+            55% { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(2deg); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+        }
+        @keyframes spotlightToChain {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: translate(-50%, -120%) scale(0.32) rotate(-4deg); }
+        }
+        .spotlight-in {
+            animation: spotlightFlyIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .spotlight-out {
+            animation: spotlightToChain 0.65s cubic-bezier(0.55, 0, 0.75, 0.4) forwards;
+        }
+        @keyframes swingAttach {
+            0% { transform: scale(0.85) rotate(-10deg); }
+            35% { transform: scale(1.06) rotate(7deg); }
+            65% { transform: scale(1) rotate(-4deg); }
+            85% { transform: scale(1) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .animate-swing-attach {
+            animation: swingAttach 1.1s ease-out;
+            transform-origin: top center;
+        }
+
         /* Адаптивний QR-код */
         #qr-public img, #qr-admin img {
             display: block;
@@ -169,7 +197,7 @@
         <header class="relative z-10 pt-6 pb-2 px-6 text-center select-none">
             <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/80 backdrop-blur-md shadow-sm border border-blue-200/70 mb-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-                <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-blue-900">Гімназія № 51 • День Соборності України</span>
+                <span id="display-subtitle" class="text-xs sm:text-sm font-bold tracking-wider uppercase text-blue-900">Гімназія № 51 • День Соборності України</span>
                 <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
             </div>
             <h1 id="display-title" class="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-blue-950 drop-shadow-[0_3px_10px_rgba(255,255,255,0.85)] tracking-tight leading-tight">
@@ -204,25 +232,25 @@
             </div>
         </main>
 
-        <!-- Нижній статус-бар (лічильник + індикатор PeerJS) -->
-        <footer class="relative z-10 px-6 pb-5 flex items-end justify-between pointer-events-none">
-            <div class="bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-lg border border-blue-200/60 flex items-center gap-3 pointer-events-auto">
-                <span id="display-status-dot" class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
-                <div class="text-left">
-                    <div class="text-xs font-bold text-blue-950 uppercase tracking-wide">
-                        Ланцюг: <span id="chain-count" class="text-blue-600 text-sm">0</span> звенів
+        <!-- Оверлей анімації нової картки ("Нова ланка!") -->
+        <div id="spotlight-overlay" class="fixed inset-0 z-40 hidden pointer-events-none">
+            <div class="absolute inset-0 bg-blue-950/35 backdrop-blur-[2px] transition-opacity duration-300"></div>
+            <div id="spotlight-card" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[270px] sm:w-[340px]">
+                <div class="text-center mb-3">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-700 to-yellow-500 text-white font-display font-extrabold text-sm sm:text-base shadow-xl">
+                        ✨ Нова ланка!
+                    </span>
+                </div>
+                <div id="spotlight-frame" class="bg-white rounded-3xl p-3.5 pb-5 shadow-[0_0_50px_rgba(255,215,0,0.85)]">
+                    <div class="w-full aspect-[4/4.2] rounded-2xl overflow-hidden bg-slate-100 mb-3">
+                        <img id="spotlight-img" src="" alt="Нова ланка" class="w-full h-full object-cover">
                     </div>
-                    <div id="display-status-text" class="text-[11px] text-slate-600 font-medium">Ініціалізація кімнати...</div>
+                    <div class="text-center px-1">
+                        <div id="spotlight-author" class="text-xs sm:text-sm font-extrabold text-blue-800 uppercase tracking-wide truncate"></div>
+                        <div id="spotlight-caption" class="text-sm sm:text-base font-bold text-slate-900 leading-snug mt-1"></div>
+                    </div>
                 </div>
             </div>
-        </footer>
-
-        <!-- Картка з публічним QR-кодом у правому нижньому куті -->
-        <div class="fixed bottom-5 right-5 z-30 bg-white/95 backdrop-blur-md p-3.5 rounded-3xl shadow-2xl border-2 border-blue-500/80 flex flex-col items-center max-w-[200px] sm:max-w-[220px]">
-            <div id="qr-public" class="p-2 bg-white rounded-xl border border-slate-100"></div>
-            <p class="mt-2.5 text-center font-display text-xs sm:text-sm font-extrabold text-blue-900 leading-snug">
-                Скануй та долучайся до ланцюга!
-            </p>
         </div>
 
         <!-- Модальне вікно з Адмін QR-кодом (15 секунд) -->
@@ -242,56 +270,56 @@
                     Закрити зараз
                 </button>
             </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         РЕЖИМ 2: АДМІН-ЕКРАН (?room=ID&admin=1)
-         ========================================================= -->
-    <div id="view-admin" class="hidden min-h-screen bg-slate-100 pb-12">
-        <!-- Шапка -->
-        <header class="sticky top-0 z-30 bg-blue-900 text-white px-4 py-3.5 shadow-md">
-            <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
-                <div>
-                    <h1 class="font-display text-base sm:text-lg font-extrabold leading-tight">Адмін-панель</h1>
-                    <p class="text-[11px] text-blue-200">Гімназія № 51 • Ланцюг Єдності</p>
-                </div>
-                <div id="admin-conn-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 text-xs font-semibold">
-                    <span id="admin-conn-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span id="admin-conn-text">З'єднання...</span>
-                </div>
-            </div>
-        </header>
-
-        <main class="max-w-lg mx-auto px-4 pt-4 space-y-5">
-            <!-- Автопублікація -->
-            <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between gap-3">
-                <div>
-                    <h2 class="font-bold text-slate-900 text-sm">Автопублікація (без модерації)</h2>
-                    <p class="text-xs text-slate-500">Фото з'являтимуться на екрані одразу</p>
-                </div>
-                <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                    <input type="checkbox" id="toggle-autopublish" class="sr-only peer">
-                    <div class="w-12 h-7 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-emerald-500"></div>
-                </label>
-            </section>
-
-            <!-- Керування заголовком -->
+            <!-- Керування заголовком та класом -->
             <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
                 <h2 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <span>✏️</span> Заголовок на великому екрані
+                    <span>✏️</span> Налаштування екрана та класу
                 </h2>
-                <div class="flex gap-2">
-                    <input type="text" id="admin-title-input" placeholder="Введіть заголовок..."
-                        class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <button id="btn-save-title" class="px-4 py-2.5 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-bold text-sm rounded-xl transition shrink-0">
-                        Оновити
-                    </button>
+                <div>
+                    <label for="admin-subtitle-input" class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Підзаголовок / Клас</label>
+                    <input type="text" id="admin-subtitle-input" placeholder="Наприклад: 7-Б клас або Гімназія № 51"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
-                <div class="flex flex-wrap gap-2">
+                <div>
+                    <label for="admin-title-input" class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Головний заголовок</label>
+                    <input type="text" id="admin-title-input" placeholder="Введіть заголовок..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button id="btn-save-title" class="w-full py-2.5 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-bold text-sm rounded-xl transition">
+                    Зберегти текст на всіх екранах
+                </button>
+                <div class="flex flex-wrap gap-2 pt-1">
                     <button type="button" onclick="setPresetTitle('Ланцюг Єдності! З Днем Соборності України!')" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 rounded-lg text-xs font-semibold transition">Ланцюг Єдності!</button>
                     <button type="button" onclick="setPresetTitle('Україна — єдина!')" class="px-3 py-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-900 rounded-lg text-xs font-semibold transition">Україна — єдина!</button>
                     <button type="button" onclick="setPresetTitle('З Днем Соборності!')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold transition">З Днем Соборності!</button>
+                </div>
+            </section>
+
+            <!-- Постійні посилання кімнати (мульти-екран) -->
+            <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <h2 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                    <span>🔗</span> Постійні посилання кімнати
+                </h2>
+                <div class="flex gap-2">
+                    <input type="text" id="admin-room-slug" placeholder="Назва кімнати (напр. 7b)"
+                        class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="button" id="btn-go-room" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition shrink-0">
+                        Перейти
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                    <button type="button" onclick="copyRoomLink('display')" class="w-full py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-bold flex items-center justify-between transition">
+                        <span>📺 Посилання на Екран (можна на кількох ТБ)</span>
+                        <span class="text-blue-600">Копіювати</span>
+                    </button>
+                    <button type="button" onclick="copyRoomLink('join')" class="w-full py-2.5 px-3 rounded-xl bg-yellow-50 hover:bg-yellow-100 text-yellow-900 text-xs font-bold flex items-center justify-between transition">
+                        <span>📱 Посилання для Учасників</span>
+                        <span class="text-yellow-700">Копіювати</span>
+                    </button>
+                    <button type="button" onclick="copyRoomLink('admin')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-between transition">
+                        <span>🔐 Посилання на Адмінку</span>
+                        <span class="text-slate-600">Копіювати</span>
+                    </button>
                 </div>
             </section>
 
@@ -429,21 +457,37 @@
             ROOM_ID: 'unity_room_id',
             ITEMS: 'unity_chain_items',
             TITLE: 'unity_title',
+            SUBTITLE: 'unity_subtitle',
             AUTOPUBLISH: 'unity_autopublish'
         };
 
         const DEFAULT_TITLE = 'Ланцюг Єдності! З Днем Соборності України!';
+        const DEFAULT_SUBTITLE = 'Гімназія № 51 • День Соборності України';
+        const PEER_PREFIX = 'unity-chain-';
 
-        // Базовий фільтр стоп-слів (укр / рос)
-        const BAD_WORDS = [
-            'хуй', 'пизд', 'бляд', 'блят', 'єбат', 'ебат', 'сука', 'суки', 'нахуй', 'похуй',
-            'пізда', 'пизда', 'курв', 'мудак', 'долбо', 'гандон', 'залуп', 'урод', 'шлюх', 'лох', 'дебіл', 'дебил', 'ідіот', 'идиот', 'сволоч'
-        ];
+        function sanitizeRoomSlug(raw) {
+            return (raw || '')
+                .toString()
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, '-')
+                .replace(/[^a-z0-9_-]/g, '') || 'gymnasium51';
+        }
 
-        function containsBadWords(text) {
-            if (!text) return false;
-            const normalized = text.toLowerCase().replace(/[^a-zа-яіїєґ0-9]/g, '');
-            return BAD_WORDS.some(word => normalized.includes(word));
+        function copyTextToClipboard(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Посилання скопійовано!', 'success');
+            } catch (e) {
+                showToast('Не вдалося скопіювати', 'error');
+            }
+            document.body.removeChild(ta);
         }
 
         function escapeHtml(str) {
@@ -486,49 +530,58 @@
         const params = new URLSearchParams(window.location.search);
         const paramRoom = params.get('room');
         const isAdmin = params.get('admin') === '1';
+        const isDisplayView = params.get('view') === 'display' || params.get('screen') === '1';
 
         window.addEventListener('DOMContentLoaded', () => {
-            if (!paramRoom) {
-                initDisplayMode();
+            if (!paramRoom || isDisplayView) {
+                initDisplayMode(paramRoom ? sanitizeRoomSlug(paramRoom) : null);
             } else if (isAdmin) {
-                initAdminMode(paramRoom);
+                initAdminMode(sanitizeRoomSlug(paramRoom));
             } else {
-                initParticipantMode(paramRoom);
+                initParticipantMode(sanitizeRoomSlug(paramRoom));
             }
         });
 
         /* =========================================================
-           РЕЖИМ 1: ЕКРАН У ХОЛІ (ХОСТ PEERJS)
+           РЕЖИМ 1: ЕКРАН У ХОЛІ (ХОСТ АБО ДЗЕРКАЛО PEERJS)
            ========================================================= */
-        function initDisplayMode() {
+        function initDisplayMode(explicitRoom) {
             document.getElementById('view-display').classList.remove('hidden');
             startSparklesCanvas();
 
-            // Отримуємо або створюємо ID кімнати
-            let roomId = localStorage.getItem(STORAGE_KEYS.ROOM_ID);
-            if (!roomId) {
-                roomId = generateRoomId();
-                localStorage.setItem(STORAGE_KEYS.ROOM_ID, roomId);
-            }
+            // Використовуємо постійну кімнату з URL або збережену в localStorage
+            let roomId = explicitRoom || localStorage.getItem(STORAGE_KEYS.ROOM_ID) || 'gymnasium51';
+            roomId = sanitizeRoomSlug(roomId);
+            localStorage.setItem(STORAGE_KEYS.ROOM_ID, roomId);
+            const peerHostId = PEER_PREFIX + roomId;
 
-            // Завантажуємо збережені дані
+            const roomStorageKey = k => `${k}_${roomId}`;
+
+            // Завантажуємо збережені дані конкретної кімнати
             let chainItems = [];
-            try { chainItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS)) || []; } catch (e) { chainItems = []; }
+            try { chainItems = JSON.parse(localStorage.getItem(roomStorageKey(STORAGE_KEYS.ITEMS))) || []; } catch (e) { chainItems = []; }
             let pendingItems = [];
-            let currentTitle = localStorage.getItem(STORAGE_KEYS.TITLE) || DEFAULT_TITLE;
-            let autoPublish = localStorage.getItem(STORAGE_KEYS.AUTOPUBLISH) === 'true';
+            let currentTitle = localStorage.getItem(roomStorageKey(STORAGE_KEYS.TITLE)) || DEFAULT_TITLE;
+            let currentSubtitle = localStorage.getItem(roomStorageKey(STORAGE_KEYS.SUBTITLE)) || DEFAULT_SUBTITLE;
+            let autoPublish = localStorage.getItem(roomStorageKey(STORAGE_KEYS.AUTOPUBLISH)) === 'true';
+            let isMirror = false;
+            let newlyAddedId = null;
 
             const adminConnections = new Set();
+            const mirrorConnections = new Set();
 
-            // Відображення заголовка та ланцюга
+            // Відображення заголовка та підзаголовка
             const titleEl = document.getElementById('display-title');
+            const subtitleEl = document.getElementById('display-subtitle');
             titleEl.textContent = currentTitle;
+            subtitleEl.textContent = currentSubtitle;
 
             function saveState() {
                 try {
-                    localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(chainItems));
-                    localStorage.setItem(STORAGE_KEYS.TITLE, currentTitle);
-                    localStorage.setItem(STORAGE_KEYS.AUTOPUBLISH, String(autoPublish));
+                    localStorage.setItem(roomStorageKey(STORAGE_KEYS.ITEMS), JSON.stringify(chainItems));
+                    localStorage.setItem(roomStorageKey(STORAGE_KEYS.TITLE), currentTitle);
+                    localStorage.setItem(roomStorageKey(STORAGE_KEYS.SUBTITLE), currentSubtitle);
+                    localStorage.setItem(roomStorageKey(STORAGE_KEYS.AUTOPUBLISH), String(autoPublish));
                 } catch (e) {
                     console.warn('localStorage переповнено, видаляємо найстаріше фото');
                     if (chainItems.length > 0) {
@@ -541,8 +594,9 @@
             function createCardHTML(item) {
                 const author = item.author ? escapeHtml(item.author) : '';
                 const caption = item.caption ? escapeHtml(item.caption) : '';
+                const extraClass = item.id === newlyAddedId ? 'animate-swing-attach' : '';
                 return `
-                    <div class="relative shrink-0 w-44 sm:w-52 lg:w-56 pt-2 sway-card">
+                    <div class="relative shrink-0 w-44 sm:w-52 lg:w-56 pt-2 sway-card ${extraClass}">
                         <div class="pin-clip"></div>
                         <div class="bg-white rounded-2xl p-2.5 pb-3.5 ${getFrameClass(item.color)} transition-transform duration-300">
                             <div class="w-full aspect-[4/4.2] rounded-xl overflow-hidden bg-slate-100 mb-2.5">
@@ -586,9 +640,54 @@
 
             renderChain();
 
+            // Черга анімації нових карток ("вешается на цепочку")
+            const animQueue = [];
+            let isAnimatingCard = false;
+
+            function enqueueNewCard(item) {
+                animQueue.push(item);
+                processAnimQueue();
+            }
+
+            function processAnimQueue() {
+                if (isAnimatingCard || animQueue.length === 0) return;
+                isAnimatingCard = true;
+                const item = animQueue.shift();
+
+                const overlay = document.getElementById('spotlight-overlay');
+                const card = document.getElementById('spotlight-card');
+                const frame = document.getElementById('spotlight-frame');
+                document.getElementById('spotlight-img').src = item.photo;
+                const authorEl = document.getElementById('spotlight-author');
+                const captionEl = document.getElementById('spotlight-caption');
+                authorEl.textContent = item.author || '';
+                authorEl.style.display = item.author ? 'block' : 'none';
+                captionEl.textContent = item.caption || '';
+                captionEl.style.display = item.caption ? 'block' : 'none';
+                frame.className = `bg-white rounded-3xl p-3.5 pb-5 shadow-[0_0_50px_rgba(255,215,0,0.85)] ${getFrameClass(item.color)}`;
+
+                overlay.classList.remove('hidden');
+                card.classList.remove('spotlight-out');
+                card.classList.add('spotlight-in');
+
+                // Затримка 2.4 сек у центрі, потім політ на стрічку
+                setTimeout(() => {
+                    card.classList.remove('spotlight-in');
+                    card.classList.add('spotlight-out');
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        newlyAddedId = item.id;
+                        renderChain();
+                        setTimeout(() => { newlyAddedId = null; }, 1200);
+                        isAnimatingCard = false;
+                        processAnimQueue();
+                    }, 650);
+                }, 2400);
+            }
+
             // Генерація QR-кодів
             const baseUrl = window.location.origin + window.location.pathname;
-            const participantUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}`;
+            const participantUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}&join=1`;
             const adminUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}&admin=1`;
 
             new QRCode(document.getElementById('qr-public'), {
@@ -609,21 +708,39 @@
                 correctLevel: QRCode.CorrectLevel.M
             });
 
-            // Розсилка стану всім підключеним адмінам
-            function broadcastToAdmins() {
-                const payload = {
+            // Розсилка стану всім підключеним адмінам та екранам-дзеркалам
+            function getSyncPayload(extra = {}) {
+                return {
                     type: 'STATE_SYNC',
                     items: chainItems,
                     pending: pendingItems,
                     title: currentTitle,
-                    autoPublish
+                    subtitle: currentSubtitle,
+                    autoPublish,
+                    ...extra
                 };
+            }
+
+            function broadcastToAdmins() {
+                const payload = getSyncPayload();
                 adminConnections.forEach(conn => {
                     if (conn.open) conn.send(payload);
                 });
             }
 
-            // Підключення PeerJS
+            function broadcastToMirrors(extra = {}) {
+                const payload = getSyncPayload(extra);
+                mirrorConnections.forEach(conn => {
+                    if (conn.open) conn.send(payload);
+                });
+            }
+
+            function broadcastAll(extra = {}) {
+                broadcastToAdmins();
+                broadcastToMirrors(extra);
+            }
+
+            // Підключення PeerJS (мульти-екранний режим: хост або дзеркало)
             const statusDot = document.getElementById('display-status-dot');
             const statusText = document.getElementById('display-status-text');
             let peer = null;
@@ -633,30 +750,59 @@
                 statusText.textContent = text;
             }
 
-            function startPeer() {
-                peer = new Peer(roomId, { debug: 0 });
+            function startAsMirror() {
+                isMirror = true;
+                setStatus(false, `Дзеркало кімнати «${roomId}»...`);
+                peer = new Peer({ debug: 0 });
+                peer.on('open', () => {
+                    const hostConn = peer.connect(peerHostId, { reliable: true });
+                    hostConn.on('open', () => {
+                        setStatus(true, `Екран-дзеркало • ${roomId}`);
+                        hostConn.send({ type: 'register-display' });
+                    });
+                    hostConn.on('data', data => {
+                        if (data.type === 'STATE_SYNC') {
+                            currentTitle = data.title || DEFAULT_TITLE;
+                            currentSubtitle = data.subtitle || DEFAULT_SUBTITLE;
+                            titleEl.textContent = currentTitle;
+                            subtitleEl.textContent = currentSubtitle;
+                            chainItems = data.items || [];
+                            if (data.newItem) {
+                                enqueueNewCard(data.newItem);
+                            } else {
+                                renderChain();
+                            }
+                        }
+                    });
+                    hostConn.on('close', () => {
+                        setStatus(false, 'Перепідключення до хоста...');
+                        setTimeout(startPeer, 2500);
+                    });
+                });
+            }
 
-                peer.on('open', id => {
-                    setStatus(true, `Кімната активна • ${id}`);
+            function startPeer() {
+                if (peer) { try { peer.destroy(); } catch (e) {} }
+                isMirror = false;
+                peer = new Peer(peerHostId, { debug: 0 });
+
+                peer.on('open', () => {
+                    setStatus(true, `Головний екран • ${roomId}`);
                 });
 
                 peer.on('connection', conn => {
                     conn.on('data', data => {
                         if (!data || !data.type) return;
 
-                        if (data.type === 'ADMIN_HELLO') {
+                        if (data.type === 'register-display') {
+                            mirrorConnections.add(conn);
+                            conn.send(getSyncPayload());
+                        } else if (data.type === 'ADMIN_HELLO') {
                             adminConnections.add(conn);
-                            conn.send({
-                                type: 'STATE_SYNC',
-                                items: chainItems,
-                                pending: pendingItems,
-                                title: currentTitle,
-                                autoPublish
-                            });
+                            conn.send(getSyncPayload());
                         } else if (data.type === 'NEW_SUBMISSION') {
                             const item = data.item;
                             if (!item || !item.photo) return;
-                            // Додаткова перевірка стоп-слів на хості
                             if (containsBadWords(item.author) || containsBadWords(item.caption)) {
                                 conn.send({ type: 'SUBMIT_ERROR', message: 'Текст містить неприпустимі слова.' });
                                 return;
@@ -664,21 +810,22 @@
                             if (autoPublish) {
                                 chainItems.push(item);
                                 saveState();
-                                renderChain();
+                                enqueueNewCard(item);
                                 conn.send({ type: 'SUBMIT_OK', mode: 'auto' });
+                                broadcastAll({ newItem: item });
                             } else {
                                 pendingItems.push(item);
                                 conn.send({ type: 'SUBMIT_OK', mode: 'moderation' });
+                                broadcastToAdmins();
                             }
-                            broadcastToAdmins();
                         } else if (data.type === 'ADMIN_APPROVE') {
                             const idx = pendingItems.findIndex(i => i.id === data.id);
                             if (idx !== -1) {
                                 const [approved] = pendingItems.splice(idx, 1);
                                 chainItems.push(approved);
                                 saveState();
-                                renderChain();
-                                broadcastToAdmins();
+                                enqueueNewCard(approved);
+                                broadcastAll({ newItem: approved });
                             }
                         } else if (data.type === 'ADMIN_REJECT') {
                             pendingItems = pendingItems.filter(i => i.id !== data.id);
@@ -687,17 +834,21 @@
                             chainItems = chainItems.filter(i => i.id !== data.id);
                             saveState();
                             renderChain();
-                            broadcastToAdmins();
+                            broadcastAll();
                         } else if (data.type === 'ADMIN_CLEAR_ALL') {
                             chainItems = [];
                             saveState();
                             renderChain();
-                            broadcastToAdmins();
+                            broadcastAll();
                         } else if (data.type === 'ADMIN_SET_TITLE') {
                             currentTitle = (data.title || '').trim() || DEFAULT_TITLE;
+                            if (typeof data.subtitle === 'string') {
+                                currentSubtitle = data.subtitle.trim() || DEFAULT_SUBTITLE;
+                            }
                             titleEl.textContent = currentTitle;
+                            subtitleEl.textContent = currentSubtitle;
                             saveState();
-                            broadcastToAdmins();
+                            broadcastAll();
                         } else if (data.type === 'ADMIN_SET_AUTOPUBLISH') {
                             autoPublish = !!data.value;
                             saveState();
@@ -705,16 +856,18 @@
                         }
                     });
 
-                    conn.on('close', () => adminConnections.delete(conn));
+                    conn.on('close', () => {
+                        adminConnections.delete(conn);
+                        mirrorConnections.delete(conn);
+                    });
                 });
 
                 peer.on('error', err => {
-                    setStatus(false, 'Перепідключення...');
                     if (err.type === 'unavailable-id') {
-                        roomId = generateRoomId();
-                        localStorage.setItem(STORAGE_KEYS.ROOM_ID, roomId);
-                        setTimeout(startPeer, 1200);
+                        // Цей ID вже зайнятий іншим екраном — стаємо дзеркалом!
+                        startAsMirror();
                     } else {
+                        setStatus(false, 'Перепідключення...');
                         setTimeout(() => { if (peer && peer.disconnected) peer.reconnect(); }, 3000);
                     }
                 });
@@ -821,14 +974,19 @@
         function initAdminMode(roomId) {
             document.getElementById('view-admin').classList.remove('hidden');
 
+            const peerHostId = PEER_PREFIX + roomId;
             const connDot = document.getElementById('admin-conn-dot');
             const connText = document.getElementById('admin-conn-text');
             const toggleAuto = document.getElementById('toggle-autopublish');
             const titleInput = document.getElementById('admin-title-input');
+            const subtitleInput = document.getElementById('admin-subtitle-input');
+            const roomSlugInput = document.getElementById('admin-room-slug');
             const pendingList = document.getElementById('pending-list');
             const publishedList = document.getElementById('published-list');
             const pendingBadge = document.getElementById('pending-count-badge');
             const publishedBadge = document.getElementById('published-count-badge');
+
+            roomSlugInput.value = roomId;
 
             let conn = null;
             const peer = new Peer({ debug: 0 });
@@ -842,10 +1000,10 @@
 
             function connectToHost() {
                 setConnStatus('wait', 'З\'єднання...');
-                conn = peer.connect(roomId, { reliable: true });
+                conn = peer.connect(peerHostId, { reliable: true });
 
                 conn.on('open', () => {
-                    setConnStatus('ok', 'Підключено');
+                    setConnStatus('ok', `Підключено • ${roomId}`);
                     conn.send({ type: 'ADMIN_HELLO' });
                 });
 
@@ -854,6 +1012,9 @@
                         toggleAuto.checked = !!data.autoPublish;
                         if (document.activeElement !== titleInput) {
                             titleInput.value = data.title || DEFAULT_TITLE;
+                        }
+                        if (document.activeElement !== subtitleInput) {
+                            subtitleInput.value = data.subtitle || DEFAULT_SUBTITLE;
                         }
                         renderPending(data.pending || []);
                         renderPublished(data.items || []);
@@ -935,9 +1096,38 @@
             document.getElementById('btn-save-title').addEventListener('click', () => {
                 if (!conn || !conn.open) return showToast('Немає з\'єднання з екраном', 'error');
                 const val = titleInput.value.trim();
-                if (containsBadWords(val)) return showToast('Заголовок містить неприпустимі слова', 'error');
-                conn.send({ type: 'ADMIN_SET_TITLE', title: val });
-                showToast('Заголовок оновлено!', 'success');
+                const sub = subtitleInput.value.trim();
+                if (containsBadWords(val) || containsBadWords(sub)) return showToast('Текст містить неприпустимі слова', 'error');
+                conn.send({ type: 'ADMIN_SET_TITLE', title: val, subtitle: sub });
+                showToast('Текст оновлено на всіх екранах!', 'success');
+            });
+
+            window.setPresetTitle = text => {
+                titleInput.value = text;
+                if (conn && conn.open) {
+                    conn.send({ type: 'ADMIN_SET_TITLE', title: text, subtitle: subtitleInput.value.trim() });
+                    showToast('Заголовок оновлено!', 'success');
+                }
+            };
+
+            // Конструктор постійних посилань кімнати
+            function getSelectedSlug() {
+                return sanitizeRoomSlug(roomSlugInput.value || roomId);
+            }
+
+            window.copyRoomLink = kind => {
+                const slug = getSelectedSlug();
+                const base = window.location.origin + window.location.pathname;
+                let url = `${base}?room=${encodeURIComponent(slug)}`;
+                if (kind === 'display') url += '&view=display';
+                else if (kind === 'join') url += '&join=1';
+                else if (kind === 'admin') url += '&admin=1';
+                copyTextToClipboard(url);
+            };
+
+            document.getElementById('btn-go-room').addEventListener('click', () => {
+                const slug = getSelectedSlug();
+                window.location.search = `?room=${encodeURIComponent(slug)}&admin=1`;
             });
 
             window.setPresetTitle = text => {
@@ -974,6 +1164,7 @@
         function initParticipantMode(roomId) {
             document.getElementById('view-participant').classList.remove('hidden');
 
+            const peerHostId = PEER_PREFIX + roomId;
             const connDot = document.getElementById('part-conn-dot');
             const connText = document.getElementById('part-conn-text');
             const photoInput = document.getElementById('photo-input');
@@ -1000,7 +1191,7 @@
             }
 
             function connectHost() {
-                conn = peer.connect(roomId, { reliable: true });
+                conn = peer.connect(peerHostId, { reliable: true });
                 conn.on('open', () => setConnStatus(true, 'З\'єднано з екраном'));
                 conn.on('data', data => {
                     if (data.type === 'SUBMIT_OK') {
