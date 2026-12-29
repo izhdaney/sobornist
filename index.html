@@ -1,1339 +1,1154 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ланцюг Єдності — Гімназія № 51</title>
-    <!-- Tailwind CSS для швидкої та адаптивної верстки -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Шрифт Inter та Montserrat для святкового вигляду -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-    <!-- PeerJS для P2P зв'язку без бекенду -->
-    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-    <!-- QRCode.js для генерації QR-кодів -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ланцюг Єдності — День Соборності України</title>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --blue: #0057b7;
+      --blue-dark: #003b82;
+      --yellow: #ffd700;
+      --yellow-soft: #fff3b0;
+      --ink: #0f2544;
+      --card-bg: #ffffff;
+    }
 
-    <style>
-        /* Базові налаштування */
-        * { box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .font-display { font-family: 'Montserrat', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Святковий синьо-жовтий градієнт для фону холу */
-        .bg-patriotic {
-            background: linear-gradient(160deg, #0057b7 0%, #2a82e4 32%, #e8f1fa 52%, #fff8d6 68%, #ffd700 100%);
-        }
-        .bg-patriotic-soft {
-            background: linear-gradient(180deg, #eef6ff 0%, #ffffff 45%, #fffbea 100%);
-        }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background: linear-gradient(160deg, #e8f2ff 0%, #fffbe0 52%, #dceaff 100%);
+      overflow-x: hidden;
+    }
 
-        /* Анімація плавного похитування карток, коли їх мало */
-        @keyframes gentleSway {
-            0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
-            50% { transform: rotate(2.5deg) translateY(6px); }
-        }
-        .sway-card {
-            animation: gentleSway 4.8s ease-in-out infinite;
-            transform-origin: top center;
-        }
-        .sway-card:nth-child(even) {
-            animation-delay: -2.4s;
-            animation-duration: 5.4s;
-        }
-        .sway-card:nth-child(3n) {
-            animation-delay: -1.1s;
-            animation-duration: 6.1s;
-        }
+    /* ================= ЭКРАН В ХОЛЛЕ ================= */
+    .display-mode {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-        /* Безперервна карусель для великої кількості фото */
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .chain-track-animated {
-            display: flex;
-            width: max-content;
-            animation: marqueeScroll var(--marquee-duration, 35s) linear infinite;
-        }
-        .chain-track-animated:hover {
-            animation-play-state: paused;
-        }
+    #sparksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-        /* Хвиляста синьо-жовта стрічка-ланцюг */
-        .ribbon-bg {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 28px;
-            height: 22px;
-            background: linear-gradient(180deg, #0057b7 0%, #0057b7 50%, #ffd700 50%, #ffd700 100%);
-            box-shadow: 0 6px 18px rgba(0, 87, 183, 0.25);
-            z-index: 1;
-        }
+    .top-header {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 20px 36px 8px;
+    }
 
-        /* Стилі рамок полароїдних карток */
-        .frame-blue {
-            border: 4px solid #0057b7;
-            box-shadow: 0 14px 28px rgba(0, 87, 183, 0.22);
-        }
-        .frame-yellow {
-            border: 4px solid #f5c400;
-            box-shadow: 0 14px 28px rgba(202, 138, 4, 0.24);
-        }
-        .frame-gold {
-            border: 4px solid #e6c675;
-            background: linear-gradient(180deg, #fffdf5 0%, #fff8dc 100%) !important;
-            box-shadow: 0 14px 28px rgba(180, 140, 40, 0.22);
-        }
-        .frame-bicolor {
-            border: 4px solid transparent;
-            background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(135deg, #0057b7 0%, #0057b7 50%, #ffd700 50%, #ffd700 100%);
-            background-origin: border-box;
-            background-clip: padding-box, border-box;
-            box-shadow: 0 14px 28px rgba(0, 40, 100, 0.2);
-        }
+    .main-title {
+      font-size: clamp(28px, 4.4vw, 60px);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      color: var(--blue-dark);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 6px 24px rgba(0, 87, 183, 0.16);
+    }
 
-        /* Прищіпка / синьо-жовте кріплення зверху картки */
-        .pin-clip {
-            width: 18px;
-            height: 36px;
-            background: linear-gradient(180deg, #0057b7 0%, #0057b7 50%, #ffd700 50%, #ffd700 100%);
-            border-radius: 5px;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.4);
-            position: absolute;
-            top: -22px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-        }
-        .pin-clip::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 2px;
-            right: 2px;
-            height: 2px;
-            background: rgba(0,0,0,0.25);
-        }
+    .sub-title {
+      margin-top: 6px;
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--yellow);
+      font-size: clamp(15px, 1.8vw, 24px);
+      font-weight: 700;
+      color: var(--blue);
+    }
 
-        /* Схована зона для подвійного кліку/тапу (Адмін QR) */
-        #admin-hotspot {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 120px;
-            height: 120px;
-            z-index: 50;
-            cursor: default;
-        }
+    .status-pill {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 87, 183, 0.25);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        /* Поява нових карток */
-        @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.7) translateY(-30px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .animate-pop-in {
-            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #eab308;
+    }
+    .status-dot.ok { background: #16a34a; }
+    .status-dot.err { background: #dc2626; }
 
-        /* Ефектна поява нової ланки в центрі екрана перед підвішуванням */
-        @keyframes spotlightFlyIn {
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(-8deg); }
-            55% { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(2deg); }
-            100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-        }
-        @keyframes spotlightToChain {
-            0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-            100% { opacity: 0; transform: translate(-50%, -120%) scale(0.32) rotate(-4deg); }
-        }
-        .spotlight-in {
-            animation: spotlightFlyIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-        .spotlight-out {
-            animation: spotlightToChain 0.65s cubic-bezier(0.55, 0, 0.75, 0.4) forwards;
-        }
-        @keyframes swingAttach {
-            0% { transform: scale(0.85) rotate(-10deg); }
-            35% { transform: scale(1.06) rotate(7deg); }
-            65% { transform: scale(1) rotate(-4deg); }
-            85% { transform: scale(1) rotate(2deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-        .animate-swing-attach {
-            animation: swingAttach 1.1s ease-out;
-            transform-origin: top center;
-        }
+    .chain-stage {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-bottom: 50px;
+    }
 
-        /* Адаптивний QR-код */
-        #qr-public img, #qr-admin img {
-            display: block;
-            margin: 0 auto;
-            border-radius: 8px;
-        }
-    </style>
+    .ribbon-svg {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 200%;
+      height: 220px;
+      pointer-events: none;
+      animation: ribbonFlow 24s linear infinite;
+    }
+
+    @keyframes ribbonFlow {
+      from { transform: translate(0, -50%); }
+      to { transform: translate(-50%, -50%); }
+    }
+
+    .cards-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 20px 60px;
+      will-change: transform;
+    }
+
+    .cards-track.scrolling {
+      animation: cardsScroll var(--scroll-dur, 45s) linear infinite;
+    }
+
+    .cards-track.scrolling:hover { animation-play-state: paused; }
+
+    @keyframes cardsScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .chain-card {
+      position: relative;
+      flex: 0 0 auto;
+      width: 230px;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 14px 30px rgba(0, 44, 102, 0.18);
+      border: 4px solid var(--blue);
+      transform-origin: top center;
+      animation: gentleSwing 5s ease-in-out infinite;
+    }
+
+    .chain-card.frame-yellow { border-color: #eab308; }
+    .chain-card.frame-white-gold { border-color: #f8fafc; box-shadow: 0 0 0 3px #eab308, 0 14px 30px rgba(0, 44, 102, 0.18); }
+    .chain-card.frame-bicolor {
+      border-image: linear-gradient(135deg, var(--blue) 50%, var(--yellow) 50%) 1;
+      border-radius: 0;
+    }
+
+    .chain-card::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 18px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(90deg, var(--blue) 50%, var(--yellow) 50%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes gentleSwing {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+
+    .chain-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #eef4fb;
+    }
+
+    .card-author {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-caption {
+      margin-top: 2px;
+      font-size: 14px;
+      line-height: 1.25;
+      color: #1e293b;
+      word-break: break-word;
+    }
+
+    /* Анимация появления новой карточки */
+    .spotlight-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 29, 66, 0.55);
+      backdrop-filter: blur(6px);
+    }
+    .spotlight-overlay.active { display: flex; }
+
+    .spotlight-card {
+      width: min(420px, 86vw);
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      border: 6px solid var(--yellow);
+      box-shadow: 0 0 60px rgba(255, 215, 0, 0.7), 0 25px 70px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      animation: spotlightPop 0.55s cubic-bezier(0.2, 1.35, 0.4, 1) forwards;
+    }
+
+    .spotlight-card.fly-out {
+      animation: spotlightFly 0.75s ease-in forwards;
+    }
+
+    @keyframes spotlightPop {
+      from { transform: scale(0.35) rotate(-6deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes spotlightFly {
+      to { transform: translate(28vw, -6vh) scale(0.32) rotate(8deg); opacity: 0; }
+    }
+
+    .spotlight-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--blue), var(--blue-dark));
+      color: var(--yellow);
+      font-weight: 900;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .spotlight-card img {
+      width: 100%;
+      max-height: 330px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    /* QR-код в холле */
+    .qr-box {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid var(--blue);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 44, 102, 0.25);
+      text-align: center;
+      max-width: 210px;
+    }
+
+    .qr-label {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      line-height: 1.25;
+    }
+
+    .qr-fallback {
+      font-size: 11px;
+      word-break: break-all;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .admin-qr-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 20, 50, 0.72);
+    }
+    .admin-qr-modal.active { display: flex; }
+
+    .admin-qr-card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 22px;
+      text-align: center;
+      border: 4px solid var(--yellow);
+      max-width: 340px;
+    }
+
+    /* ================= АДМИНКА И УЧАСТНИК ================= */
+    .panel-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .panel-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(0, 44, 102, 0.1);
+      border-top: 5px solid var(--blue);
+    }
+
+    h1, h2 { color: var(--blue-dark); margin-bottom: 10px; }
+    label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: #fff; width: 100%; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .muted { font-size: 13px; color: #475569; }
+    .msg-ok { color: #15803d; font-weight: 700; margin-top: 10px; }
+    .msg-err { color: #b91c1c; font-weight: 700; margin-top: 10px; }
+
+    .queue-item, .pub-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+    .queue-item img, .pub-item img {
+      width: 74px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--blue);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      background: #f0f7ff;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .preview-img {
+      margin-top: 12px;
+      max-height: 240px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .frame-picker {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .frame-opt {
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .frame-opt.active { border-color: var(--blue); background: #e8f2ff; }
+
+    .link-box {
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      word-break: break-all;
+      margin-top: 6px;
+    }
+  </style>
 </head>
-<body class="min-h-screen">
+<body>
+  <div id="app"></div>
 
-    <!-- Глобальне повідомлення (заміна alert) -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden max-w-[90vw] px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold text-white transition-all duration-300"></div>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const isAdmin = params.get("admin") === "1";
+      const isJoin = params.get("join") === "1" || (params.has("room") && !isAdmin && params.get("view") !== "display");
+      const mode = isAdmin ? "admin" : (isJoin ? "join" : "display");
 
-    <!-- =========================================================
-         РЕЖИМ 1: ЕКРАН У ХОЛІ (без GET-параметрів)
-         ========================================================= -->
-    <div id="view-display" class="hidden relative w-screen h-screen overflow-hidden bg-patriotic flex flex-col">
-        <!-- Повноекранний Canvas із золотистими іскрами -->
-        <canvas id="sparkles-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+      const STORAGE_ROOM_KEY = "unity_chain_room_v2";
+      let roomName = sanitizeRoom(params.get("room") || localStorage.getItem(STORAGE_ROOM_KEY) || "gymnaziya-51");
+      localStorage.setItem(STORAGE_ROOM_KEY, roomName);
 
-        <!-- Схована зона подвійного кліку/тапу в лівому верхньому куті -->
-        <div id="admin-hotspot" title="Подвійний клік для меню організатора"></div>
+      const STATE_KEY = "unity_chain_state_" + roomName;
+      const CHANNEL_NAME = "unity_chain_channel_" + roomName;
+      const channel = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
 
-        <!-- Верхній блок: заголовок -->
-        <header class="relative z-10 pt-6 pb-2 px-6 text-center select-none">
-            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/80 backdrop-blur-md shadow-sm border border-blue-200/70 mb-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-                <span id="display-subtitle" class="text-xs sm:text-sm font-bold tracking-wider uppercase text-blue-900">Гімназія № 51 • День Соборності України</span>
-                <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
-            </div>
-            <h1 id="display-title" class="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-blue-950 drop-shadow-[0_3px_10px_rgba(255,255,255,0.85)] tracking-tight leading-tight">
-                Ланцюг Єдності! З Днем Соборності України!
-            </h1>
-        </header>
+      const STOP_WORDS = [
+        "бля", "блять", "сука", "суки", "хуй", "хуя", "хуе", "пизд", "еба", "ёба", "ебл",
+        "мудак", "дебил", "идиот", "чмо", "тварь", "мразь", "шлюх", "долбо", "урод",
+        "fuck", "shit", "bitch", "asshole", "bastard", "dick", "cunt"
+      ];
 
-        <!-- Центральна область: Ланцюг Єдності з фото-картками -->
-        <main class="relative z-10 flex-1 flex items-center overflow-hidden w-full">
-            <!-- Декоративна хвиляста синьо-жовта стрічка (SVG) -->
-            <div class="absolute inset-x-0 top-[24%] sm:top-[22%] h-24 pointer-events-none z-0 opacity-95">
-                <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="w-full h-full drop-shadow-md">
-                    <path d="M0,45 C320,95 480,5 720,45 C960,85 1120,10 1440,45 L1440,68 C1120,33 960,108 720,68 C480,28 320,118 0,68 Z" fill="#0057b7"/>
-                    <path d="M0,68 C320,118 480,28 720,68 C960,108 1120,33 1440,68 L1440,91 C1120,56 960,131 720,91 C480,51 320,141 0,91 Z" fill="#ffd700"/>
-                </svg>
-            </div>
+      function sanitizeRoom(raw) {
+        const cleaned = String(raw || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+        return cleaned || "gymnaziya-51";
+      }
 
-            <!-- Контейнер для карток -->
-            <div id="chain-viewport" class="relative z-10 w-full overflow-hidden py-10">
-                <div id="chain-track" class="flex items-start justify-center gap-6 sm:gap-8 px-6">
-                    <!-- Картки додаються сюди динамічно -->
-                </div>
-            </div>
+      function normalizeForFilter(text) {
+        const map = { "0": "о", "3": "з", "1": "i", "@": "а", "$": "s", "ё": "е", "ї": "і", "є": "е" };
+        let s = String(text || "").toLowerCase();
+        s = s.replace(/[031@|$ёїє]/g, (ch) => map[ch] || ch);
+        s = s.replace(/(.)\1{2,}/g, "$1");
+        s = s.replace(/[^a-zа-яіїєґ0-9]/gi, "");
+        return s;
+      }
 
-            <!-- Заглушка, коли ще немає жодного фото -->
-            <div id="empty-chain-hint" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20 text-center px-6">
-                <div class="bg-white/80 backdrop-blur-md px-8 py-6 rounded-3xl shadow-xl border-2 border-yellow-300/80 max-w-md">
-                    <div class="text-5xl mb-3">🇺🇦</div>
-                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-blue-900 mb-1">Почнемо ланцюг разом!</h2>
-                    <p class="text-slate-700 text-sm sm:text-base">Скануйте QR-код у правому нижньому куті та додайте перше фото з побажанням.</p>
-                </div>
-            </div>
-        </main>
+      function hasBlockedWords(text) {
+        const norm = normalizeForFilter(text);
+        return STOP_WORDS.some((w) => norm.includes(normalizeForFilter(w)));
+      }
 
-        <!-- Оверлей анімації нової картки ("Нова ланка!") -->
-        <div id="spotlight-overlay" class="fixed inset-0 z-40 hidden pointer-events-none">
-            <div class="absolute inset-0 bg-blue-950/35 backdrop-blur-[2px] transition-opacity duration-300"></div>
-            <div id="spotlight-card" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[270px] sm:w-[340px]">
-                <div class="text-center mb-3">
-                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-700 to-yellow-500 text-white font-display font-extrabold text-sm sm:text-base shadow-xl">
-                        ✨ Нова ланка!
-                    </span>
-                </div>
-                <div id="spotlight-frame" class="bg-white rounded-3xl p-3.5 pb-5 shadow-[0_0_50px_rgba(255,215,0,0.85)]">
-                    <div class="w-full aspect-[4/4.2] rounded-2xl overflow-hidden bg-slate-100 mb-3">
-                        <img id="spotlight-img" src="" alt="Нова ланка" class="w-full h-full object-cover">
-                    </div>
-                    <div class="text-center px-1">
-                        <div id="spotlight-author" class="text-xs sm:text-sm font-extrabold text-blue-800 uppercase tracking-wide truncate"></div>
-                        <div id="spotlight-caption" class="text-sm sm:text-base font-bold text-slate-900 leading-snug mt-1"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Модальне вікно з Адмін QR-кодом (15 секунд) -->
-        <div id="admin-qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-blue-950/60 backdrop-blur-sm p-4">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl max-w-sm w-full text-center border-4 border-yellow-400 animate-pop-in">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-3">
-                    🔐 Вхід організатора / учителя
-                </div>
-                <h3 class="font-display text-xl font-black text-blue-950 mb-4">Панель модератора</h3>
-                <div id="qr-admin" class="inline-block p-3 bg-white rounded-2xl border-2 border-blue-200 shadow-inner mb-4"></div>
-                <p class="text-sm text-slate-600 mb-3">Відскануйте смартфоном для керування ланцюгом</p>
-                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden mb-2">
-                    <div id="admin-qr-progress" class="bg-gradient-to-r from-blue-600 to-yellow-400 h-full transition-all duration-1000 ease-linear" style="width: 100%;"></div>
-                </div>
-                <p class="text-xs font-bold text-slate-500">Вікно закриється через <span id="admin-qr-timer" class="text-blue-700 text-sm">15</span> с</p>
-                <button onclick="closeAdminModal()" class="mt-4 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-                    Закрити зараз
-                </button>
-            </div>
-            <!-- Керування заголовком та класом -->
-            <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-                <h2 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <span>✏️</span> Налаштування екрана та класу
-                </h2>
-                <div>
-                    <label for="admin-subtitle-input" class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Підзаголовок / Клас</label>
-                    <input type="text" id="admin-subtitle-input" placeholder="Наприклад: 7-Б клас або Гімназія № 51"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <div>
-                    <label for="admin-title-input" class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Головний заголовок</label>
-                    <input type="text" id="admin-title-input" placeholder="Введіть заголовок..."
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <button id="btn-save-title" class="w-full py-2.5 bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-bold text-sm rounded-xl transition">
-                    Зберегти текст на всіх екранах
-                </button>
-                <div class="flex flex-wrap gap-2 pt-1">
-                    <button type="button" onclick="setPresetTitle('Ланцюг Єдності! З Днем Соборності України!')" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 rounded-lg text-xs font-semibold transition">Ланцюг Єдності!</button>
-                    <button type="button" onclick="setPresetTitle('Україна — єдина!')" class="px-3 py-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-900 rounded-lg text-xs font-semibold transition">Україна — єдина!</button>
-                    <button type="button" onclick="setPresetTitle('З Днем Соборності!')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold transition">З Днем Соборності!</button>
-                </div>
-            </section>
-
-            <!-- Постійні посилання кімнати (мульти-екран) -->
-            <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-                <h2 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                    <span>🔗</span> Постійні посилання кімнати
-                </h2>
-                <div class="flex gap-2">
-                    <input type="text" id="admin-room-slug" placeholder="Назва кімнати (напр. 7b)"
-                        class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <button type="button" id="btn-go-room" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition shrink-0">
-                        Перейти
-                    </button>
-                </div>
-                <div class="grid grid-cols-1 gap-2">
-                    <button type="button" onclick="copyRoomLink('display')" class="w-full py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-bold flex items-center justify-between transition">
-                        <span>📺 Посилання на Екран (можна на кількох ТБ)</span>
-                        <span class="text-blue-600">Копіювати</span>
-                    </button>
-                    <button type="button" onclick="copyRoomLink('join')" class="w-full py-2.5 px-3 rounded-xl bg-yellow-50 hover:bg-yellow-100 text-yellow-900 text-xs font-bold flex items-center justify-between transition">
-                        <span>📱 Посилання для Учасників</span>
-                        <span class="text-yellow-700">Копіювати</span>
-                    </button>
-                    <button type="button" onclick="copyRoomLink('admin')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-between transition">
-                        <span>🔐 Посилання на Адмінку</span>
-                        <span class="text-slate-600">Копіювати</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- Черга модерації -->
-            <section class="space-y-3">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="font-bold text-slate-900 text-base">Черга модерації</h2>
-                    <span id="pending-count-badge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">0</span>
-                </div>
-                <div id="pending-list" class="space-y-3">
-                    <div class="bg-white rounded-2xl p-6 text-center text-slate-400 text-sm border border-dashed border-slate-300">
-                        Нових заявок на перевірку поки немає
-                    </div>
-                </div>
-            </section>
-
-            <!-- Опубліковані звенья -->
-            <section class="space-y-3 pt-2">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="font-bold text-slate-900 text-base">На екрані (<span id="published-count-badge">0</span>)</h2>
-                    <button id="btn-clear-all" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">
-                        Очистити весь ланцюг
-                    </button>
-                </div>
-                <div id="published-list" class="space-y-2.5">
-                    <div class="bg-white rounded-2xl p-5 text-center text-slate-400 text-sm border border-slate-200">
-                        Ланцюг поки порожній
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Модальне підтвердження очищення (без confirm) -->
-        <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-            <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl">
-                <h3 class="font-display font-extrabold text-lg text-slate-900 mb-2">Очистити ланцюг?</h3>
-                <p class="text-sm text-slate-600 mb-5">Усі опубліковані фото зникнуть з великого екрана. Цю дію не можна скасувати.</p>
-                <div class="flex gap-3">
-                    <button id="confirm-cancel" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Скасувати</button>
-                    <button id="confirm-ok" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-bold text-sm">Так, очистити</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         РЕЖИМ 3: ЕКРАН УЧАСНИКА (?room=ID)
-         ========================================================= -->
-    <div id="view-participant" class="hidden min-h-screen bg-patriotic-soft pb-10">
-        <header class="bg-gradient-to-r from-blue-700 to-blue-600 text-white px-4 pt-5 pb-6 rounded-b-[2rem] shadow-lg text-center">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold mb-2">
-                <span id="part-conn-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-                <span id="part-conn-text">Підключення до екрана...</span>
-            </div>
-            <h1 class="font-display text-2xl font-black tracking-tight">Ланцюг Єдності 🇺🇦</h1>
-            <p class="text-xs text-blue-100 mt-1">Гімназія № 51 • Додай своє фото до спільного ланцюга!</p>
-        </header>
-
-        <main class="max-w-md mx-auto px-4 -mt-3">
-            <form id="participant-form" class="bg-white rounded-3xl p-5 shadow-xl border border-blue-100 space-y-5">
-                <!-- Завантаження фото -->
-                <div>
-                    <label class="block text-sm font-bold text-slate-800 mb-2">1. Ваше фото <span class="text-red-500">*</span></label>
-                    <input type="file" id="photo-input" accept="image/*" class="hidden">
-                    <button type="button" id="photo-trigger" class="w-full min-h-[170px] rounded-2xl border-2 border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-50 active:scale-[0.99] transition flex flex-col items-center justify-center p-4 overflow-hidden relative">
-                        <div id="photo-placeholder" class="text-center">
-                            <div class="w-14 h-14 mx-auto mb-2 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl shadow-md">📷</div>
-                            <div class="font-bold text-blue-900 text-sm">Обрати або зробити фото</div>
-                            <div class="text-xs text-slate-500 mt-1">Селфі з друзями або класом</div>
-                        </div>
-                        <img id="photo-preview" src="" alt="Попередній перегляд" class="hidden max-h-[220px] w-auto rounded-xl shadow-md object-cover">
-                    </button>
-                    <p id="photo-info" class="text-[11px] text-slate-400 mt-1.5 text-center hidden">Фото автоматично стиснуто для швидкої відправки</p>
-                </div>
-
-                <!-- Від кого -->
-                <div>
-                    <label for="input-author" class="block text-sm font-bold text-slate-800 mb-1.5">2. Від кого <span class="text-slate-400 font-normal">(необов'язково)</span></label>
-                    <input type="text" id="input-author" maxlength="20" placeholder="7-Б клас або Олена"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-
-                <!-- Підпис / побажання -->
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label for="input-caption" class="text-sm font-bold text-slate-800">3. Коротка підпис / побажання</label>
-                        <span id="caption-counter" class="text-xs font-semibold text-slate-400">40</span>
-                    </div>
-                    <input type="text" id="input-caption" maxlength="40" placeholder="Разом ми сила!"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-
-                <!-- Вибір кольору рамки -->
-                <div>
-                    <label class="block text-sm font-bold text-slate-800 mb-2">4. Колір рамки та стрічки</label>
-                    <div class="grid grid-cols-2 gap-2.5" id="color-picker">
-                        <button type="button" data-color="bicolor" class="color-btn ring-2 ring-blue-600 ring-offset-2 p-2.5 rounded-xl border-2 border-blue-500 bg-gradient-to-r from-blue-50 to-yellow-50 text-xs font-bold text-blue-950 flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded-full bg-gradient-to-b from-blue-600 via-blue-600 to-yellow-400 shrink-0 border border-white shadow-xs"></span>
-                            Біколор
-                        </button>
-                        <button type="button" data-color="blue" class="color-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700 flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded-full bg-blue-600 shrink-0"></span>
-                            Синій
-                        </button>
-                        <button type="button" data-color="yellow" class="color-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700 flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded-full bg-yellow-400 shrink-0"></span>
-                            Жовтий
-                        </button>
-                        <button type="button" data-color="gold" class="color-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700 flex items-center gap-2 transition">
-                            <span class="w-4 h-4 rounded-full bg-amber-200 border border-amber-400 shrink-0"></span>
-                            Біло-золотий
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Кнопка відправки -->
-                <button type="submit" id="btn-submit-photo" class="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-800 hover:to-blue-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed text-white font-display font-extrabold text-base shadow-lg shadow-blue-600/30 transition">
-                    Додати до ланцюга
-                </button>
-
-                <!-- Повідомлення про статус / помилку / таймер -->
-                <div id="part-status-box" class="hidden p-4 rounded-2xl text-sm font-medium text-center"></div>
-            </form>
-        </main>
-    </div>
-
-    <!-- Прихований Canvas для стиснення фотографій -->
-    <canvas id="compress-canvas" class="hidden"></canvas>
-
-    <script>
-        /* =========================================================
-           КОНФІГУРАЦІЯ, ФІЛЬТР СТОП-СЛІВ ТА ДОПОМІЖНІ ФУНКЦІЇ
-           ========================================================= */
-        const STORAGE_KEYS = {
-            ROOM_ID: 'unity_room_id',
-            ITEMS: 'unity_chain_items',
-            TITLE: 'unity_title',
-            SUBTITLE: 'unity_subtitle',
-            AUTOPUBLISH: 'unity_autopublish'
+      function defaultState() {
+        return {
+          title: "Ланцюг Єдності! З Днем Соборності України!",
+          subtitle: "Разом ми сила!",
+          autoPublish: false,
+          queue: [],
+          items: []
         };
+      }
 
-        const DEFAULT_TITLE = 'Ланцюг Єдності! З Днем Соборності України!';
-        const DEFAULT_SUBTITLE = 'Гімназія № 51 • День Соборності України';
-        const PEER_PREFIX = 'unity-chain-';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            title: parsed.title || "Ланцюг Єдності! З Днем Соборності України!",
+            subtitle: parsed.subtitle || "Разом ми сила!",
+            autoPublish: Boolean(parsed.autoPublish),
+            queue: Array.isArray(parsed.queue) ? parsed.queue : [],
+            items: Array.isArray(parsed.items) ? parsed.items : []
+          };
+        } catch (_) {
+          return defaultState();
+        }
+      }
 
-        function sanitizeRoomSlug(raw) {
-            return (raw || '')
-                .toString()
-                .trim()
-                .toLowerCase()
-                .replace(/\s+/g, '-')
-                .replace(/[^a-z0-9_-]/g, '') || 'gymnasium51';
+      let state = loadState();
+
+      function saveState(broadcast = true) {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn("localStorage quota:", e);
+        }
+        if (broadcast && channel) {
+          channel.postMessage({ type: "state-sync", state });
+        }
+      }
+
+      function baseUrl() {
+        return location.origin + location.pathname;
+      }
+
+      function roomLinks(name) {
+        const base = baseUrl();
+        return {
+          display: `${base}?room=${encodeURIComponent(name)}&view=display`,
+          join: `${base}?room=${encodeURIComponent(name)}&join=1`,
+          admin: `${base}?room=${encodeURIComponent(name)}&admin=1`
+        };
+      }
+
+      function renderQR(container, text, size) {
+        if (!container) return;
+        container.innerHTML = "";
+        try {
+          if (typeof window.QRCode === "function") {
+            new QRCode(container, { text, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
+            return;
+          }
+        } catch (_) {}
+        const div = document.createElement("div");
+        div.className = "qr-fallback";
+        div.textContent = text;
+        container.appendChild(div);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ================= ПЕЕР / СВЯЗЬ =================
+      let peer = null;
+      let hostConn = null;
+      const clientConns = new Set();
+      let connectionStatus = "Инициализация...";
+      let connectionState = "wait"; // ok | wait | err
+
+      function setStatus(text, kind) {
+        connectionStatus = text;
+        connectionState = kind;
+        const dot = document.getElementById("statusDot");
+        const txt = document.getElementById("statusText");
+        if (dot) dot.className = "status-dot " + (kind === "ok" ? "ok" : kind === "err" ? "err" : "");
+        if (txt) txt.textContent = text;
+      }
+
+      function broadcastToPeers(msg) {
+        clientConns.forEach((c) => {
+          if (c && c.open) {
+            try { c.send(msg); } catch (_) {}
+          }
+        });
+      }
+
+      function initPeer(role) {
+        if (typeof Peer !== "function") {
+          setStatus("Офлайн / локальный режим", "wait");
+          return;
+        }
+        const hostId = "unity-chain-" + roomName;
+        const myId = role === "host" ? hostId : undefined;
+
+        try {
+          peer = new Peer(myId, { debug: 0 });
+        } catch (_) {
+          setStatus("Ошибка PeerJS", "err");
+          return;
         }
 
-        function copyTextToClipboard(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast('Посилання скопійовано!', 'success');
-            } catch (e) {
-                showToast('Не вдалося скопіювати', 'error');
-            }
-            document.body.removeChild(ta);
-        }
-
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str || '';
-            return div.innerHTML;
-        }
-
-        function showToast(message, type = 'info') {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-[100] max-w-[90vw] px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold text-white transition-all duration-300';
-            if (type === 'success') toast.classList.add('bg-emerald-600');
-            else if (type === 'error') toast.classList.add('bg-red-600');
-            else toast.classList.add('bg-blue-800');
-            toast.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
-        }
-
-        function generateRoomId() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
-            let res = 'g51-';
-            for (let i = 0; i < 6; i++) res += chars[Math.floor(Math.random() * chars.length)];
-            return res;
-        }
-
-        function getFrameClass(color) {
-            switch (color) {
-                case 'blue': return 'frame-blue';
-                case 'yellow': return 'frame-yellow';
-                case 'gold': return 'frame-gold';
-                default: return 'frame-bicolor';
-            }
-        }
-
-        /* =========================================================
-           ВИЗНАЧЕННЯ РЕЖИМУ РОБОТИ ЗА GET-ПАРАМЕТРАМИ
-           ========================================================= */
-        const params = new URLSearchParams(window.location.search);
-        const paramRoom = params.get('room');
-        const isAdmin = params.get('admin') === '1';
-        const isDisplayView = params.get('view') === 'display' || params.get('screen') === '1';
-
-        window.addEventListener('DOMContentLoaded', () => {
-            if (!paramRoom || isDisplayView) {
-                initDisplayMode(paramRoom ? sanitizeRoomSlug(paramRoom) : null);
-            } else if (isAdmin) {
-                initAdminMode(sanitizeRoomSlug(paramRoom));
-            } else {
-                initParticipantMode(sanitizeRoomSlug(paramRoom));
-            }
+        peer.on("open", () => {
+          if (role === "host") {
+            setStatus(`Экран активен (${roomName})`, "ok");
+          } else {
+            connectToHost(hostId);
+          }
         });
 
-        /* =========================================================
-           РЕЖИМ 1: ЕКРАН У ХОЛІ (ХОСТ АБО ДЗЕРКАЛО PEERJS)
-           ========================================================= */
-        function initDisplayMode(explicitRoom) {
-            document.getElementById('view-display').classList.remove('hidden');
-            startSparklesCanvas();
-
-            // Використовуємо постійну кімнату з URL або збережену в localStorage
-            let roomId = explicitRoom || localStorage.getItem(STORAGE_KEYS.ROOM_ID) || 'gymnasium51';
-            roomId = sanitizeRoomSlug(roomId);
-            localStorage.setItem(STORAGE_KEYS.ROOM_ID, roomId);
-            const peerHostId = PEER_PREFIX + roomId;
-
-            const roomStorageKey = k => `${k}_${roomId}`;
-
-            // Завантажуємо збережені дані конкретної кімнати
-            let chainItems = [];
-            try { chainItems = JSON.parse(localStorage.getItem(roomStorageKey(STORAGE_KEYS.ITEMS))) || []; } catch (e) { chainItems = []; }
-            let pendingItems = [];
-            let currentTitle = localStorage.getItem(roomStorageKey(STORAGE_KEYS.TITLE)) || DEFAULT_TITLE;
-            let currentSubtitle = localStorage.getItem(roomStorageKey(STORAGE_KEYS.SUBTITLE)) || DEFAULT_SUBTITLE;
-            let autoPublish = localStorage.getItem(roomStorageKey(STORAGE_KEYS.AUTOPUBLISH)) === 'true';
-            let isMirror = false;
-            let newlyAddedId = null;
-
-            const adminConnections = new Set();
-            const mirrorConnections = new Set();
-
-            // Відображення заголовка та підзаголовка
-            const titleEl = document.getElementById('display-title');
-            const subtitleEl = document.getElementById('display-subtitle');
-            titleEl.textContent = currentTitle;
-            subtitleEl.textContent = currentSubtitle;
-
-            function saveState() {
-                try {
-                    localStorage.setItem(roomStorageKey(STORAGE_KEYS.ITEMS), JSON.stringify(chainItems));
-                    localStorage.setItem(roomStorageKey(STORAGE_KEYS.TITLE), currentTitle);
-                    localStorage.setItem(roomStorageKey(STORAGE_KEYS.SUBTITLE), currentSubtitle);
-                    localStorage.setItem(roomStorageKey(STORAGE_KEYS.AUTOPUBLISH), String(autoPublish));
-                } catch (e) {
-                    console.warn('localStorage переповнено, видаляємо найстаріше фото');
-                    if (chainItems.length > 0) {
-                        chainItems.shift();
-                        saveState();
-                    }
-                }
+        peer.on("connection", (conn) => {
+          clientConns.add(conn);
+          conn.on("open", () => {
+            if (mode === "display") {
+              conn.send({ type: "state-sync", state });
             }
+          });
+          conn.on("data", (data) => handleIncomingMessage(data, conn));
+          conn.on("close", () => clientConns.delete(conn));
+        });
 
-            function createCardHTML(item) {
-                const author = item.author ? escapeHtml(item.author) : '';
-                const caption = item.caption ? escapeHtml(item.caption) : '';
-                const extraClass = item.id === newlyAddedId ? 'animate-swing-attach' : '';
-                return `
-                    <div class="relative shrink-0 w-44 sm:w-52 lg:w-56 pt-2 sway-card ${extraClass}">
-                        <div class="pin-clip"></div>
-                        <div class="bg-white rounded-2xl p-2.5 pb-3.5 ${getFrameClass(item.color)} transition-transform duration-300">
-                            <div class="w-full aspect-[4/4.2] rounded-xl overflow-hidden bg-slate-100 mb-2.5">
-                                <img src="${item.photo}" alt="Фото учасника" class="w-full h-full object-cover">
-                            </div>
-                            <div class="text-center px-1 min-h-[38px] flex flex-col justify-center">
-                                ${author ? `<div class="text-[11px] sm:text-xs font-extrabold text-blue-800 uppercase tracking-wide truncate">${author}</div>` : ''}
-                                ${caption ? `<div class="text-xs sm:text-sm font-medium text-slate-800 leading-snug line-clamp-2 mt-0.5">${caption}</div>` : ''}
-                            </div>
-                        </div>
-                    </div>
-                `;
+        peer.on("error", (err) => {
+          if (role === "host" && err && err.type === "unavailable-id") {
+            setStatus("ID занят другим экраном (зеркало)", "wait");
+            peer.destroy();
+            peer = new Peer(undefined, { debug: 0 });
+            peer.on("open", () => connectToHost(hostId));
+            peer.on("data", (data) => handleIncomingMessage(data));
+          } else {
+            setStatus("PeerJS недоступен (локальный режим)", "err");
+          }
+        });
+      }
+
+      function connectToHost(hostId) {
+        if (!peer || peer.destroyed) return;
+        hostConn = peer.connect(hostId, { reliable: true });
+        hostConn.on("open", () => {
+          setStatus(`Связь с ${roomName}`, "ok");
+          if (mode === "admin") {
+            hostConn.send({ type: "request-sync" });
+          }
+        });
+        hostConn.on("data", (data) => handleIncomingMessage(data));
+        hostConn.on("close", () => setStatus("Связь потеряна", "err"));
+      }
+
+      function sendToHostOrLocal(msg) {
+        if (hostConn && hostConn.open) {
+          hostConn.send(msg);
+        }
+        if (channel) {
+          channel.postMessage(msg);
+        }
+        if (mode === "display") {
+          handleIncomingMessage(msg);
+        }
+      }
+
+      function handleIncomingMessage(msg) {
+        if (!msg || !msg.type) return;
+
+        if (msg.type === "submission" && msg.item) {
+          if (mode === "display") {
+            if (state.autoPublish) {
+              publishItem(msg.item);
+            } else {
+              state.queue.unshift(msg.item);
+              saveState(true);
+              broadcastToPeers({ type: "state-sync", state });
             }
+          }
+        } else if (msg.type === "approve" && msg.id) {
+          if (mode === "display") {
+            const idx = state.queue.findIndex((x) => x.id === msg.id);
+            const item = idx >= 0 ? state.queue.splice(idx, 1)[0] : null;
+            if (item) publishItem(item);
+          }
+        } else if (msg.type === "reject" && msg.id) {
+          if (mode === "display") {
+            state.queue = state.queue.filter((x) => x.id !== msg.id);
+            saveState(true);
+            broadcastToPeers({ type: "state-sync", state });
+          }
+        } else if (msg.type === "delete-item" && msg.id) {
+          if (mode === "display") {
+            state.items = state.items.filter((x) => x.id !== msg.id);
+            saveState(true);
+            broadcastToPeers({ type: "state-sync", state });
+          }
+        } else if (msg.type === "clear-all") {
+          if (mode === "display") {
+            state.items = [];
+            saveState(true);
+            broadcastToPeers({ type: "state-sync", state });
+          }
+        } else if (msg.type === "update-meta") {
+          if (mode === "display") {
+            state.title = msg.title;
+            state.subtitle = msg.subtitle;
+            state.autoPublish = Boolean(msg.autoPublish);
+            saveState(true);
+            broadcastToPeers({ type: "state-sync", state });
+          }
+        } else if (msg.type === "state-sync" && msg.state) {
+          const prevIds = new Set(state.items.map((x) => x.id));
+          state = msg.state;
+          saveState(false);
+          if (mode === "display") {
+            const newlyAdded = state.items.filter((x) => !prevIds.has(x.id));
+            newlyAdded.forEach((it) => spotlightQueue.push(it));
+            renderDisplayHeader();
+            renderCardsTrack();
+            processSpotlightQueue();
+          } else if (mode === "admin") {
+            renderAdminLists();
+          }
+        }
+      }
 
-            function renderChain() {
-                const track = document.getElementById('chain-track');
-                const emptyHint = document.getElementById('empty-chain-hint');
-                document.getElementById('chain-count').textContent = chainItems.length;
+      // ================= ОЧЕРЕДЬ АНИМАЦИИ =================
+      const spotlightQueue = [];
+      let spotlightBusy = false;
 
-                if (chainItems.length === 0) {
-                    track.innerHTML = '';
-                    track.className = 'flex items-start justify-center gap-6 px-6';
-                    emptyHint.classList.remove('hidden');
-                    return;
-                }
+      function publishItem(item) {
+        if (state.items.some((x) => x.id === item.id)) return;
+        state.items.unshift(item);
+        saveState(true);
+        broadcastToPeers({ type: "state-sync", state });
+        renderCardsTrack();
+        spotlightQueue.push(item);
+        processSpotlightQueue();
+      }
 
-                emptyHint.classList.add('hidden');
-                const cardsHTML = chainItems.map(createCardHTML).join('');
+      function processSpotlightQueue() {
+        if (spotlightBusy || spotlightQueue.length === 0) return;
+        spotlightBusy = true;
+        const item = spotlightQueue.shift();
 
-                // Якщо фото більше 6 — запускаємо безшовну нескінченну карусель
-                if (chainItems.length > 6) {
-                    track.innerHTML = cardsHTML + cardsHTML;
-                    track.className = 'chain-track-animated flex items-start gap-6 sm:gap-8 px-3';
-                    const duration = Math.max(25, chainItems.length * 4.5);
-                    track.style.setProperty('--marquee-duration', duration + 's');
-                } else {
-                    track.innerHTML = cardsHTML;
-                    track.className = 'flex items-start justify-center gap-6 sm:gap-8 px-6';
-                }
-            }
-
-            renderChain();
-
-            // Черга анімації нових карток ("вешается на цепочку")
-            const animQueue = [];
-            let isAnimatingCard = false;
-
-            function enqueueNewCard(item) {
-                animQueue.push(item);
-                processAnimQueue();
-            }
-
-            function processAnimQueue() {
-                if (isAnimatingCard || animQueue.length === 0) return;
-                isAnimatingCard = true;
-                const item = animQueue.shift();
-
-                const overlay = document.getElementById('spotlight-overlay');
-                const card = document.getElementById('spotlight-card');
-                const frame = document.getElementById('spotlight-frame');
-                document.getElementById('spotlight-img').src = item.photo;
-                const authorEl = document.getElementById('spotlight-author');
-                const captionEl = document.getElementById('spotlight-caption');
-                authorEl.textContent = item.author || '';
-                authorEl.style.display = item.author ? 'block' : 'none';
-                captionEl.textContent = item.caption || '';
-                captionEl.style.display = item.caption ? 'block' : 'none';
-                frame.className = `bg-white rounded-3xl p-3.5 pb-5 shadow-[0_0_50px_rgba(255,215,0,0.85)] ${getFrameClass(item.color)}`;
-
-                overlay.classList.remove('hidden');
-                card.classList.remove('spotlight-out');
-                card.classList.add('spotlight-in');
-
-                // Затримка 2.4 сек у центрі, потім політ на стрічку
-                setTimeout(() => {
-                    card.classList.remove('spotlight-in');
-                    card.classList.add('spotlight-out');
-                    setTimeout(() => {
-                        overlay.classList.add('hidden');
-                        newlyAddedId = item.id;
-                        renderChain();
-                        setTimeout(() => { newlyAddedId = null; }, 1200);
-                        isAnimatingCard = false;
-                        processAnimQueue();
-                    }, 650);
-                }, 2400);
-            }
-
-            // Генерація QR-кодів
-            const baseUrl = window.location.origin + window.location.pathname;
-            const participantUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}&join=1`;
-            const adminUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}&admin=1`;
-
-            new QRCode(document.getElementById('qr-public'), {
-                text: participantUrl,
-                width: 150,
-                height: 150,
-                colorDark: '#003d82',
-                colorLight: '#ffffff',
-                correctLevel: QRCode.CorrectLevel.M
-            });
-
-            new QRCode(document.getElementById('qr-admin'), {
-                text: adminUrl,
-                width: 200,
-                height: 200,
-                colorDark: '#002c5f',
-                colorLight: '#ffffff',
-                correctLevel: QRCode.CorrectLevel.M
-            });
-
-            // Розсилка стану всім підключеним адмінам та екранам-дзеркалам
-            function getSyncPayload(extra = {}) {
-                return {
-                    type: 'STATE_SYNC',
-                    items: chainItems,
-                    pending: pendingItems,
-                    title: currentTitle,
-                    subtitle: currentSubtitle,
-                    autoPublish,
-                    ...extra
-                };
-            }
-
-            function broadcastToAdmins() {
-                const payload = getSyncPayload();
-                adminConnections.forEach(conn => {
-                    if (conn.open) conn.send(payload);
-                });
-            }
-
-            function broadcastToMirrors(extra = {}) {
-                const payload = getSyncPayload(extra);
-                mirrorConnections.forEach(conn => {
-                    if (conn.open) conn.send(payload);
-                });
-            }
-
-            function broadcastAll(extra = {}) {
-                broadcastToAdmins();
-                broadcastToMirrors(extra);
-            }
-
-            // Підключення PeerJS (мульти-екранний режим: хост або дзеркало)
-            const statusDot = document.getElementById('display-status-dot');
-            const statusText = document.getElementById('display-status-text');
-            let peer = null;
-
-            function setStatus(ok, text) {
-                statusDot.className = ok ? 'w-3 h-3 rounded-full bg-emerald-500' : 'w-3 h-3 rounded-full bg-amber-400 animate-pulse';
-                statusText.textContent = text;
-            }
-
-            function startAsMirror() {
-                isMirror = true;
-                setStatus(false, `Дзеркало кімнати «${roomId}»...`);
-                peer = new Peer({ debug: 0 });
-                peer.on('open', () => {
-                    const hostConn = peer.connect(peerHostId, { reliable: true });
-                    hostConn.on('open', () => {
-                        setStatus(true, `Екран-дзеркало • ${roomId}`);
-                        hostConn.send({ type: 'register-display' });
-                    });
-                    hostConn.on('data', data => {
-                        if (data.type === 'STATE_SYNC') {
-                            currentTitle = data.title || DEFAULT_TITLE;
-                            currentSubtitle = data.subtitle || DEFAULT_SUBTITLE;
-                            titleEl.textContent = currentTitle;
-                            subtitleEl.textContent = currentSubtitle;
-                            chainItems = data.items || [];
-                            if (data.newItem) {
-                                enqueueNewCard(data.newItem);
-                            } else {
-                                renderChain();
-                            }
-                        }
-                    });
-                    hostConn.on('close', () => {
-                        setStatus(false, 'Перепідключення до хоста...');
-                        setTimeout(startPeer, 2500);
-                    });
-                });
-            }
-
-            function startPeer() {
-                if (peer) { try { peer.destroy(); } catch (e) {} }
-                isMirror = false;
-                peer = new Peer(peerHostId, { debug: 0 });
-
-                peer.on('open', () => {
-                    setStatus(true, `Головний екран • ${roomId}`);
-                });
-
-                peer.on('connection', conn => {
-                    conn.on('data', data => {
-                        if (!data || !data.type) return;
-
-                        if (data.type === 'register-display') {
-                            mirrorConnections.add(conn);
-                            conn.send(getSyncPayload());
-                        } else if (data.type === 'ADMIN_HELLO') {
-                            adminConnections.add(conn);
-                            conn.send(getSyncPayload());
-                        } else if (data.type === 'NEW_SUBMISSION') {
-                            const item = data.item;
-                            if (!item || !item.photo) return;
-                            if (containsBadWords(item.author) || containsBadWords(item.caption)) {
-                                conn.send({ type: 'SUBMIT_ERROR', message: 'Текст містить неприпустимі слова.' });
-                                return;
-                            }
-                            if (autoPublish) {
-                                chainItems.push(item);
-                                saveState();
-                                enqueueNewCard(item);
-                                conn.send({ type: 'SUBMIT_OK', mode: 'auto' });
-                                broadcastAll({ newItem: item });
-                            } else {
-                                pendingItems.push(item);
-                                conn.send({ type: 'SUBMIT_OK', mode: 'moderation' });
-                                broadcastToAdmins();
-                            }
-                        } else if (data.type === 'ADMIN_APPROVE') {
-                            const idx = pendingItems.findIndex(i => i.id === data.id);
-                            if (idx !== -1) {
-                                const [approved] = pendingItems.splice(idx, 1);
-                                chainItems.push(approved);
-                                saveState();
-                                enqueueNewCard(approved);
-                                broadcastAll({ newItem: approved });
-                            }
-                        } else if (data.type === 'ADMIN_REJECT') {
-                            pendingItems = pendingItems.filter(i => i.id !== data.id);
-                            broadcastToAdmins();
-                        } else if (data.type === 'ADMIN_DELETE') {
-                            chainItems = chainItems.filter(i => i.id !== data.id);
-                            saveState();
-                            renderChain();
-                            broadcastAll();
-                        } else if (data.type === 'ADMIN_CLEAR_ALL') {
-                            chainItems = [];
-                            saveState();
-                            renderChain();
-                            broadcastAll();
-                        } else if (data.type === 'ADMIN_SET_TITLE') {
-                            currentTitle = (data.title || '').trim() || DEFAULT_TITLE;
-                            if (typeof data.subtitle === 'string') {
-                                currentSubtitle = data.subtitle.trim() || DEFAULT_SUBTITLE;
-                            }
-                            titleEl.textContent = currentTitle;
-                            subtitleEl.textContent = currentSubtitle;
-                            saveState();
-                            broadcastAll();
-                        } else if (data.type === 'ADMIN_SET_AUTOPUBLISH') {
-                            autoPublish = !!data.value;
-                            saveState();
-                            broadcastToAdmins();
-                        }
-                    });
-
-                    conn.on('close', () => {
-                        adminConnections.delete(conn);
-                        mirrorConnections.delete(conn);
-                    });
-                });
-
-                peer.on('error', err => {
-                    if (err.type === 'unavailable-id') {
-                        // Цей ID вже зайнятий іншим екраном — стаємо дзеркалом!
-                        startAsMirror();
-                    } else {
-                        setStatus(false, 'Перепідключення...');
-                        setTimeout(() => { if (peer && peer.disconnected) peer.reconnect(); }, 3000);
-                    }
-                });
-            }
-
-            startPeer();
-
-            // Модальне вікно з Адмін QR-кодом (клавіша A/Ф або подвійний клік у лівий верхній кут)
-            let adminModalTimer = null;
-            let countdownVal = 15;
-
-            window.openAdminModal = function () {
-                const modal = document.getElementById('admin-qr-modal');
-                const timerEl = document.getElementById('admin-qr-timer');
-                const progressEl = document.getElementById('admin-qr-progress');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                countdownVal = 15;
-                timerEl.textContent = countdownVal;
-                progressEl.style.width = '100%';
-
-                clearInterval(adminModalTimer);
-                adminModalTimer = setInterval(() => {
-                    countdownVal--;
-                    timerEl.textContent = countdownVal;
-                    progressEl.style.width = (countdownVal / 15 * 100) + '%';
-                    if (countdownVal <= 0) {
-                        window.closeAdminModal();
-                    }
-                }, 1000);
-            };
-
-            window.closeAdminModal = function () {
-                clearInterval(adminModalTimer);
-                const modal = document.getElementById('admin-qr-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            };
-
-            document.addEventListener('keydown', e => {
-                const k = e.key.toLowerCase();
-                if (k === 'a' || k === 'ф') {
-                    window.openAdminModal();
-                } else if (k === 'escape') {
-                    window.closeAdminModal();
-                }
-            });
-
-            document.getElementById('admin-hotspot').addEventListener('dblclick', window.openAdminModal);
+        const overlay = document.getElementById("spotlightOverlay");
+        const card = document.getElementById("spotlightCard");
+        if (!overlay || !card) {
+          spotlightBusy = false;
+          return;
         }
 
-        /* Золотисті іскри на Canvas */
-        function startSparklesCanvas() {
-            const canvas = document.getElementById('sparkles-canvas');
-            const ctx = canvas.getContext('2d');
-            let width, height;
-            const particles = [];
+        card.classList.remove("fly-out");
+        card.innerHTML = `
+          <div class="spotlight-badge">Нова ланка в ланцюгу!</div>
+          <img src="${item.photo}" alt="Фото" />
+          <div class="card-author" style="margin-top:10px;font-size:16px;">${escapeHtml(item.author || "Учасник")}</div>
+          <div class="card-caption" style="font-size:17px;">${escapeHtml(item.caption || "")}</div>
+        `;
+        overlay.classList.add("active");
 
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', resize);
-            resize();
+        setTimeout(() => {
+          card.classList.add("fly-out");
+          setTimeout(() => {
+            overlay.classList.remove("active");
+            card.classList.remove("fly-out");
+            spotlightBusy = false;
+            processSpotlightQueue();
+          }, 750);
+        }, 2400);
+      }
 
-            for (let i = 0; i < 45; i++) {
-                particles.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: Math.random() * 2.8 + 1,
-                    vy: Math.random() * 0.45 + 0.15,
-                    vx: (Math.random() - 0.5) * 0.3,
-                    alpha: Math.random() * 0.7 + 0.2,
-                    phase: Math.random() * Math.PI * 2
-                });
-            }
+      // ================= РЕНДЕР РЕЖИМОВ =================
+      const app = document.getElementById("app");
 
-            function draw() {
-                ctx.clearRect(0, 0, width, height);
-                particles.forEach(p => {
-                    p.y -= p.vy;
-                    p.x += p.vx;
-                    p.phase += 0.03;
-                    if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
-                    if (p.x < -10) p.x = width + 10;
-                    if (p.x > width + 10) p.x = -10;
+      if (mode === "display") {
+        const links = roomLinks(roomName);
+        app.innerHTML = `
+          <div class="display-mode">
+            <canvas id="sparksCanvas"></canvas>
+            <div class="status-pill">
+              <span id="statusDot" class="status-dot"></span>
+              <span id="statusText">${escapeHtml(connectionStatus)}</span>
+            </div>
+            <header class="top-header">
+              <h1 id="displayTitle" class="main-title">${escapeHtml(state.title)}</h1>
+              <div id="displaySubtitle" class="sub-title">${escapeHtml(state.subtitle)}</div>
+            </header>
+            <main class="chain-stage">
+              <svg class="ribbon-svg" viewBox="0 0 1200 220" preserveAspectRatio="none">
+                <path d="M0,110 C200,20 400,200 600,110 C800,20 1000,200 1200,110" fill="none" stroke="#0057b7" stroke-width="26" stroke-linecap="round"/>
+                <path d="M0,126 C200,36 400,216 600,126 C800,36 1000,216 1200,126" fill="none" stroke="#ffd700" stroke-width="10" stroke-linecap="round"/>
+              </svg>
+              <div id="cardsTrack" class="cards-track"></div>
+            </main>
+            <div class="qr-box" title="Натисніть A або подвійний клік у лівий верхній кут для QR адмінки">
+              <div id="qrJoin"></div>
+              <div class="qr-label">Скануй та долучайся до ланцюга!</div>
+            </div>
+            <div id="spotlightOverlay" class="spotlight-overlay">
+              <div id="spotlightCard" class="spotlight-card"></div>
+            </div>
+            <div id="adminQrModal" class="admin-qr-modal">
+              <div class="admin-qr-card">
+                <h2>Вхід в Адмін-панель</h2>
+                <div id="qrAdmin" style="display:flex;justify-content:center;margin:14px 0;"></div>
+                <p class="muted">Закриється автоматично через 15 секунд</p>
+              </div>
+            </div>
+          </div>
+        `;
 
-                    const glow = p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 223, 70, ${glow})`;
-                    ctx.shadowBlur = 10;
-                    ctx.shadowColor = 'rgba(255, 215, 0, 0.8)';
-                    ctx.fill();
-                });
-                requestAnimationFrame(draw);
-            }
-            draw();
+        renderQR(document.getElementById("qrJoin"), links.join, 160);
+        renderCardsTrack();
+        startSparks();
+        initPeer("host");
+
+        let adminQrTimer = null;
+        function openAdminQr() {
+          const modal = document.getElementById("adminQrModal");
+          if (!modal) return;
+          renderQR(document.getElementById("qrAdmin"), links.admin, 210);
+          modal.classList.add("active");
+          clearTimeout(adminQrTimer);
+          adminQrTimer = setTimeout(() => modal.classList.remove("active"), 15000);
         }
 
-        /* =========================================================
-           РЕЖИМ 2: АДМІН-ЕКРАН (?room=ID&admin=1)
-           ========================================================= */
-        function initAdminMode(roomId) {
-            document.getElementById('view-admin').classList.remove('hidden');
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "a" || e.key === "A" || e.key === "ф" || e.key === "Ф") openAdminQr();
+        });
+        document.addEventListener("dblclick", (e) => {
+          if (e.clientX < 140 && e.clientY < 140) openAdminQr();
+        });
+      }
 
-            const peerHostId = PEER_PREFIX + roomId;
-            const connDot = document.getElementById('admin-conn-dot');
-            const connText = document.getElementById('admin-conn-text');
-            const toggleAuto = document.getElementById('toggle-autopublish');
-            const titleInput = document.getElementById('admin-title-input');
-            const subtitleInput = document.getElementById('admin-subtitle-input');
-            const roomSlugInput = document.getElementById('admin-room-slug');
-            const pendingList = document.getElementById('pending-list');
-            const publishedList = document.getElementById('published-list');
-            const pendingBadge = document.getElementById('pending-count-badge');
-            const publishedBadge = document.getElementById('published-count-badge');
+      if (mode === "admin") {
+        const links = roomLinks(roomName);
+        app.innerHTML = `
+          <div class="panel-wrap">
+            <div class="panel-card">
+              <h1>Адмін-панель — ${escapeHtml(roomName)}</h1>
+              <div class="muted">Статус: <strong id="statusText">${escapeHtml(connectionStatus)}</strong></div>
+              <label>Заголовок на екрані</label>
+              <input id="cfgTitle" type="text" value="${escapeHtml(state.title)}" />
+              <label>Підзаголовок / клас (наприклад: «7-Б клас — Єднаємося!»)</label>
+              <input id="cfgSubtitle" type="text" value="${escapeHtml(state.subtitle)}" />
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input id="cfgAuto" type="checkbox" ${state.autoPublish ? "checked" : ""} />
+                Автопублікація (без модерації)
+              </label>
+              <div class="row">
+                <button id="saveMetaBtn" class="btn btn-green">Зберегти на екран</button>
+                <button id="clearAllBtn" class="btn btn-red">Очистити весь ланцюг</button>
+              </div>
+            </div>
 
-            roomSlugInput.value = roomId;
+            <div class="panel-card">
+              <h2>Постійні посилання кімнати / класу</h2>
+              <label>Назва кімнати (латиниця, цифри, дефіс)</label>
+              <div class="row" style="margin-top:0;">
+                <input id="roomInput" type="text" value="${escapeHtml(roomName)}" style="flex:1;" />
+                <button id="switchRoomBtn" class="btn btn-yellow">Відкрити</button>
+              </div>
+              <div class="link-box"><strong>Екран:</strong> ${escapeHtml(links.display)}</div>
+              <div class="link-box"><strong>Учасник:</strong> ${escapeHtml(links.join)}</div>
+              <div class="link-box"><strong>Адмінка:</strong> ${escapeHtml(links.admin)}</div>
+            </div>
 
-            let conn = null;
-            const peer = new Peer({ debug: 0 });
+            <div class="panel-card">
+              <h2>Черга модерації</h2>
+              <div id="queueList"></div>
+            </div>
 
-            function setConnStatus(state, text) {
-                connText.textContent = text;
-                if (state === 'ok') connDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-                else if (state === 'err') connDot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
-                else connDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
-            }
+            <div class="panel-card">
+              <h2>Опубліковані ланки</h2>
+              <div id="pubList"></div>
+            </div>
+          </div>
+        `;
 
-            function connectToHost() {
-                setConnStatus('wait', 'З\'єднання...');
-                conn = peer.connect(peerHostId, { reliable: true });
+        initPeer("client");
+        renderAdminLists();
 
-                conn.on('open', () => {
-                    setConnStatus('ok', `Підключено • ${roomId}`);
-                    conn.send({ type: 'ADMIN_HELLO' });
-                });
+        document.getElementById("saveMetaBtn").onclick = () => {
+          const title = document.getElementById("cfgTitle").value.trim() || "Ланцюг Єдності!";
+          const subtitle = document.getElementById("cfgSubtitle").value.trim();
+          const autoPublish = document.getElementById("cfgAuto").checked;
+          state.title = title;
+          state.subtitle = subtitle;
+          state.autoPublish = autoPublish;
+          saveState(false);
+          sendToHostOrLocal({ type: "update-meta", title, subtitle, autoPublish });
+          alert("Збережено!");
+        };
 
-                conn.on('data', data => {
-                    if (data.type === 'STATE_SYNC') {
-                        toggleAuto.checked = !!data.autoPublish;
-                        if (document.activeElement !== titleInput) {
-                            titleInput.value = data.title || DEFAULT_TITLE;
-                        }
-                        if (document.activeElement !== subtitleInput) {
-                            subtitleInput.value = data.subtitle || DEFAULT_SUBTITLE;
-                        }
-                        renderPending(data.pending || []);
-                        renderPublished(data.items || []);
-                    }
-                });
+        document.getElementById("clearAllBtn").onclick = () => {
+          if (!confirm("Очистити весь ланцюг на екрані?")) return;
+          state.items = [];
+          saveState(false);
+          sendToHostOrLocal({ type: "clear-all" });
+          renderAdminLists();
+        };
 
-                conn.on('close', () => {
-                    setConnStatus('err', 'Від\'єднано');
-                    setTimeout(connectToHost, 3000);
-                });
+        document.getElementById("switchRoomBtn").onclick = () => {
+          const nextRoom = sanitizeRoom(document.getElementById("roomInput").value);
+          location.href = `${baseUrl()}?room=${encodeURIComponent(nextRoom)}&admin=1`;
+        };
+      }
 
-                conn.on('error', () => {
-                    setConnStatus('err', 'Помилка зв\'язку');
-                });
-            }
+      if (mode === "join") {
+        let selectedFrame = "bicolor";
+        let compressedPhoto = "";
 
-            peer.on('open', connectToHost);
-            peer.on('error', () => setConnStatus('err', 'Немає зв\'язку'));
+        app.innerHTML = `
+          <div class="panel-wrap">
+            <div class="panel-card">
+              <h1>Ланцюг Єдності</h1>
+              <div class="muted">Кімната: <strong>${escapeHtml(roomName)}</strong> · <span id="statusText">${escapeHtml(connectionStatus)}</span></div>
 
-            function renderPending(list) {
-                pendingBadge.textContent = list.length;
-                if (list.length === 0) {
-                    pendingList.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-slate-400 text-sm border border-dashed border-slate-300">Нових заявок на перевірку поки немає</div>`;
-                    return;
-                }
-                pendingList.innerHTML = list.map(item => `
-                    <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-3">
-                        <div class="flex gap-3 items-start">
-                            <img src="${item.photo}" alt="Превью" class="w-24 h-24 rounded-xl object-cover shrink-0 ${getFrameClass(item.color)}">
-                            <div class="min-w-0 flex-1">
-                                <div class="text-xs font-bold text-blue-700 uppercase">${escapeHtml(item.author || 'Учасник')}</div>
-                                <div class="text-sm text-slate-800 font-medium mt-0.5 break-words">${escapeHtml(item.caption || 'Без підпису')}</div>
-                                <div class="mt-2 inline-block px-2 py-0.5 rounded bg-slate-100 text-[11px] text-slate-500">Рамка: ${escapeHtml(item.color || 'bicolor')}</div>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button onclick="adminApprove('${item.id}')" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm transition">
-                                ✓ Додати в ланцюг
-                            </button>
-                            <button onclick="adminReject('${item.id}')" class="py-3 rounded-xl bg-red-500 hover:bg-red-600 active:scale-95 text-white font-bold text-sm transition">
-                                ✕ Відхилити
-                            </button>
-                        </div>
-                    </div>
-                `).join('');
-            }
+              <label>Фото (галерея або камера)</label>
+              <div id="uploadZone" class="upload-zone">Обрати або зробити фото</div>
+              <input id="photoInput" type="file" accept="image/*" capture="user" hidden />
+              <img id="previewImg" class="preview-img" alt="Превью" />
 
-            function renderPublished(list) {
-                publishedBadge.textContent = list.length;
-                if (list.length === 0) {
-                    publishedList.innerHTML = `<div class="bg-white rounded-2xl p-5 text-center text-slate-400 text-sm border border-slate-200">Ланцюг поки порожній</div>`;
-                    return;
-                }
-                publishedList.innerHTML = list.slice().reverse().map(item => `
-                    <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 flex items-center gap-3">
-                        <img src="${item.photo}" alt="Фото" class="w-14 h-14 rounded-lg object-cover shrink-0">
-                        <div class="min-w-0 flex-1">
-                            <div class="text-xs font-bold text-blue-800 truncate">${escapeHtml(item.author || 'Учасник')}</div>
-                            <div class="text-xs text-slate-600 truncate">${escapeHtml(item.caption || '—')}</div>
-                        </div>
-                        <button onclick="adminDelete('${item.id}')" class="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs shrink-0 transition" title="Видалити">
-                            🗑
-                        </button>
-                    </div>
-                `).join('');
-            }
+              <label>Від кого (необов’язково, до 20 символів)</label>
+              <input id="authorInput" type="text" maxlength="20" placeholder="Наприклад: 7-Б клас або Олена" />
 
-            window.adminApprove = id => conn && conn.open && conn.send({ type: 'ADMIN_APPROVE', id });
-            window.adminReject = id => conn && conn.open && conn.send({ type: 'ADMIN_REJECT', id });
-            window.adminDelete = id => conn && conn.open && conn.send({ type: 'ADMIN_DELETE', id });
+              <label>Коротка підпис / побажання (до 40 символів, залишилось: <span id="capLeft">40</span>)</label>
+              <input id="captionInput" type="text" maxlength="40" placeholder="Разом ми сила!" />
 
-            toggleAuto.addEventListener('change', () => {
-                if (conn && conn.open) {
-                    conn.send({ type: 'ADMIN_SET_AUTOPUBLISH', value: toggleAuto.checked });
-                    showToast(toggleAuto.checked ? 'Автопублікацію увімкнено' : 'Автопублікацію вимкнено', 'info');
-                }
-            });
+              <label>Колір рамки / стрічки</label>
+              <div class="frame-picker">
+                <button type="button" class="frame-opt" data-frame="blue">Синій</button>
+                <button type="button" class="frame-opt" data-frame="yellow">Жовтий</button>
+                <button type="button" class="frame-opt" data-frame="white-gold">Біло-золотий</button>
+                <button type="button" class="frame-opt active" data-frame="bicolor">Класичний біколор</button>
+              </div>
 
-            document.getElementById('btn-save-title').addEventListener('click', () => {
-                if (!conn || !conn.open) return showToast('Немає з\'єднання з екраном', 'error');
-                const val = titleInput.value.trim();
-                const sub = subtitleInput.value.trim();
-                if (containsBadWords(val) || containsBadWords(sub)) return showToast('Текст містить неприпустимі слова', 'error');
-                conn.send({ type: 'ADMIN_SET_TITLE', title: val, subtitle: sub });
-                showToast('Текст оновлено на всіх екранах!', 'success');
-            });
+              <div class="row" style="margin-top:16px;">
+                <button id="submitBtn" class="btn btn-primary">Додати до ланцюга</button>
+              </div>
+              <div id="formStatus"></div>
+            </div>
+          </div>
+        `;
 
-            window.setPresetTitle = text => {
-                titleInput.value = text;
-                if (conn && conn.open) {
-                    conn.send({ type: 'ADMIN_SET_TITLE', title: text, subtitle: subtitleInput.value.trim() });
-                    showToast('Заголовок оновлено!', 'success');
-                }
+        initPeer("client");
+
+        const fileInput = document.getElementById("photoInput");
+        document.getElementById("uploadZone").onclick = () => fileInput.click();
+
+        fileInput.onchange = () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 380;
+              let w = img.width;
+              let h = img.height;
+              if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+              else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              compressedPhoto = canvas.toDataURL("image/jpeg", 0.7);
+              const prev = document.getElementById("previewImg");
+              prev.src = compressedPhoto;
+              prev.style.display = "block";
             };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        };
 
-            // Конструктор постійних посилань кімнати
-            function getSelectedSlug() {
-                return sanitizeRoomSlug(roomSlugInput.value || roomId);
+        const capInput = document.getElementById("captionInput");
+        capInput.oninput = () => {
+          document.getElementById("capLeft").textContent = String(40 - capInput.value.length);
+        };
+
+        document.querySelectorAll(".frame-opt").forEach((btn) => {
+          btn.onclick = () => {
+            document.querySelectorAll(".frame-opt").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedFrame = btn.dataset.frame;
+          };
+        });
+
+        let cooldownTimer = null;
+        document.getElementById("submitBtn").onclick = () => {
+          const statusEl = document.getElementById("formStatus");
+          const author = document.getElementById("authorInput").value.trim();
+          const caption = capInput.value.trim();
+
+          if (!compressedPhoto) {
+            statusEl.className = "msg-err";
+            statusEl.textContent = "Спочатку оберіть або зробіть фото.";
+            return;
+          }
+          if (hasBlockedWords(author) || hasBlockedWords(caption)) {
+            statusEl.className = "msg-err";
+            statusEl.textContent = "Текст містить заборонені слова. Будь ласка, змініть підпис.";
+            return;
+          }
+
+          const item = {
+            id: "card_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+            photo: compressedPhoto,
+            author,
+            caption,
+            frame: selectedFrame,
+            createdAt: Date.now()
+          };
+
+          sendToHostOrLocal({ type: "submission", item });
+          statusEl.className = "msg-ok";
+          statusEl.textContent = "Надіслано! Ваше фото з'явиться в ланцюгу після перевірки модератором";
+
+          const btn = document.getElementById("submitBtn");
+          let left = 30;
+          btn.disabled = true;
+          btn.textContent = `Зачекайте ${left} с`;
+          clearInterval(cooldownTimer);
+          cooldownTimer = setInterval(() => {
+            left -= 1;
+            if (left <= 0) {
+              clearInterval(cooldownTimer);
+              btn.disabled = false;
+              btn.textContent = "Додати до ланцюга";
+            } else {
+              btn.textContent = `Зачекайте ${left} с`;
             }
+          }, 1000);
+        };
+      }
 
-            window.copyRoomLink = kind => {
-                const slug = getSelectedSlug();
-                const base = window.location.origin + window.location.pathname;
-                let url = `${base}?room=${encodeURIComponent(slug)}`;
-                if (kind === 'display') url += '&view=display';
-                else if (kind === 'join') url += '&join=1';
-                else if (kind === 'admin') url += '&admin=1';
-                copyTextToClipboard(url);
-            };
+      if (channel) {
+        channel.onmessage = (ev) => handleIncomingMessage(ev.data);
+      }
 
-            document.getElementById('btn-go-room').addEventListener('click', () => {
-                const slug = getSelectedSlug();
-                window.location.search = `?room=${encodeURIComponent(slug)}&admin=1`;
-            });
-
-            window.setPresetTitle = text => {
-                titleInput.value = text;
-                if (conn && conn.open) {
-                    conn.send({ type: 'ADMIN_SET_TITLE', title: text });
-                    showToast('Заголовок оновлено!', 'success');
-                }
-            };
-
-            // Підтвердження очищення всього ланцюга
-            const confirmModal = document.getElementById('confirm-modal');
-            document.getElementById('btn-clear-all').addEventListener('click', () => {
-                confirmModal.classList.remove('hidden');
-                confirmModal.classList.add('flex');
-            });
-            document.getElementById('confirm-cancel').addEventListener('click', () => {
-                confirmModal.classList.add('hidden');
-                confirmModal.classList.remove('flex');
-            });
-            document.getElementById('confirm-ok').addEventListener('click', () => {
-                confirmModal.classList.add('hidden');
-                confirmModal.classList.remove('flex');
-                if (conn && conn.open) {
-                    conn.send({ type: 'ADMIN_CLEAR_ALL' });
-                    showToast('Ланцюг очищено', 'info');
-                }
-            });
+      function renderDisplayHeader() {
+        const t = document.getElementById("displayTitle");
+        const s = document.getElementById("displaySubtitle");
+        if (t) t.textContent = state.title;
+        if (s) {
+          s.textContent = state.subtitle;
+          s.style.display = state.subtitle ? "inline-block" : "none";
         }
+      }
 
-        /* =========================================================
-           РЕЖИМ 3: ЕКРАН УЧАСНИКА (?room=ID)
-           ========================================================= */
-        function initParticipantMode(roomId) {
-            document.getElementById('view-participant').classList.remove('hidden');
-
-            const peerHostId = PEER_PREFIX + roomId;
-            const connDot = document.getElementById('part-conn-dot');
-            const connText = document.getElementById('part-conn-text');
-            const photoInput = document.getElementById('photo-input');
-            const photoTrigger = document.getElementById('photo-trigger');
-            const photoPreview = document.getElementById('photo-preview');
-            const photoPlaceholder = document.getElementById('photo-placeholder');
-            const photoInfo = document.getElementById('photo-info');
-            const authorInput = document.getElementById('input-author');
-            const captionInput = document.getElementById('input-caption');
-            const captionCounter = document.getElementById('caption-counter');
-            const submitBtn = document.getElementById('btn-submit-photo');
-            const statusBox = document.getElementById('part-status-box');
-
-            let selectedColor = 'bicolor';
-            let compressedPhoto = null;
-            let cooldownTimer = null;
-            let conn = null;
-
-            const peer = new Peer({ debug: 0 });
-
-            function setConnStatus(ok, text) {
-                connText.textContent = text;
-                connDot.className = ok ? 'w-2 h-2 rounded-full bg-emerald-300' : 'w-2 h-2 rounded-full bg-amber-300 animate-pulse';
-            }
-
-            function connectHost() {
-                conn = peer.connect(peerHostId, { reliable: true });
-                conn.on('open', () => setConnStatus(true, 'З\'єднано з екраном'));
-                conn.on('data', data => {
-                    if (data.type === 'SUBMIT_OK') {
-                        const msg = data.mode === 'auto'
-                            ? '🎉 Готово! Ваше фото вже з\'явилося у ланцюгу на екрані!'
-                            : '✅ Надіслано! Ваше фото з\'явиться в ланцюгу після перевірки модератором';
-                        showStatus(msg, 'success');
-                        startCooldown(30);
-                        resetForm();
-                    } else if (data.type === 'SUBMIT_ERROR') {
-                        showStatus('⚠️ ' + data.message, 'error');
-                    }
-                });
-                conn.on('close', () => setConnStatus(false, 'Перепідключення...'));
-                conn.on('error', () => setConnStatus(false, 'Екран тимчасово недоступний'));
-            }
-
-            peer.on('open', connectHost);
-            peer.on('error', () => setConnStatus(false, 'Помилка зв\'язку'));
-
-            function showStatus(msg, type) {
-                statusBox.textContent = msg;
-                statusBox.className = 'p-4 rounded-2xl text-sm font-semibold text-center ';
-                if (type === 'success') statusBox.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
-                else statusBox.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
-            }
-
-            function resetForm() {
-                compressedPhoto = null;
-                photoInput.value = '';
-                photoPreview.classList.add('hidden');
-                photoPlaceholder.classList.remove('hidden');
-                photoInfo.classList.add('hidden');
-                captionInput.value = '';
-                captionCounter.textContent = '40';
-            }
-
-            function startCooldown(seconds) {
-                let left = seconds;
-                submitBtn.disabled = true;
-                submitBtn.textContent = `Зачекайте ${left} с...`;
-                clearInterval(cooldownTimer);
-                cooldownTimer = setInterval(() => {
-                    left--;
-                    if (left <= 0) {
-                        clearInterval(cooldownTimer);
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'Додати до ланцюга';
-                    } else {
-                        submitBtn.textContent = `Зачекайте ${left} с...`;
-                    }
-                }, 1000);
-            }
-
-            // Лічильник символів
-            captionInput.addEventListener('input', () => {
-                captionCounter.textContent = 40 - captionInput.value.length;
-            });
-
-            // Вибір кольору рамки
-            document.querySelectorAll('.color-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.color-btn').forEach(b => {
-                        b.classList.remove('ring-2', 'ring-blue-600', 'ring-offset-2', 'border-blue-500');
-                        b.classList.add('border-slate-200');
-                    });
-                    btn.classList.remove('border-slate-200');
-                    btn.classList.add('ring-2', 'ring-blue-600', 'ring-offset-2', 'border-blue-500');
-                    selectedColor = btn.dataset.color;
-                });
-            });
-
-            // Вибір та стиснення фото на прихованому Canvas (макс 380px, JPEG 0.7)
-            photoTrigger.addEventListener('click', () => photoInput.click());
-
-            photoInput.addEventListener('change', e => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const reader = new FileReader();
-                reader.onload = ev => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const maxSide = 380;
-                        let w = img.width;
-                        let h = img.height;
-                        if (w > h && w > maxSide) {
-                            h = Math.round(h * maxSide / w);
-                            w = maxSide;
-                        } else if (h >= w && h > maxSide) {
-                            w = Math.round(w * maxSide / h);
-                            h = maxSide;
-                        }
-                        const canvas = document.getElementById('compress-canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
-                        compressedPhoto = canvas.toDataURL('image/jpeg', 0.7);
-
-                        photoPreview.src = compressedPhoto;
-                        photoPreview.classList.remove('hidden');
-                        photoPlaceholder.classList.add('hidden');
-                        photoInfo.classList.remove('hidden');
-                    };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-
-            // Відправка форми
-            document.getElementById('participant-form').addEventListener('submit', e => {
-                e.preventDefault();
-                if (!compressedPhoto) {
-                    showStatus('Будь ласка, спочатку оберіть або зробіть фото!', 'error');
-                    return;
-                }
-                const author = authorInput.value.trim();
-                const caption = captionInput.value.trim();
-
-                if (containsBadWords(author) || containsBadWords(caption)) {
-                    showStatus('Будь ласка, використовуйте лише добрі та ввічливі слова 🇺🇦', 'error');
-                    return;
-                }
-                if (!conn || !conn.open) {
-                    connectHost();
-                    showStatus('Екран тимчасово недоступний. Спробуйте ще раз через кілька секунд.', 'error');
-                    return;
-                }
-
-                conn.send({
-                    type: 'NEW_SUBMISSION',
-                    item: {
-                        id: 'it_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                        photo: compressedPhoto,
-                        author,
-                        caption,
-                        color: selectedColor
-                    }
-                });
-            });
+      function renderCardsTrack() {
+        const track = document.getElementById("cardsTrack");
+        if (!track) return;
+        if (!state.items.length) {
+          track.classList.remove("scrolling");
+          track.innerHTML = `<div class="panel-card" style="margin:0 40px;">Поки що немає карток. Скануйте QR-код та додайте перше фото!</div>`;
+          return;
         }
-    </script>
+        const list = state.items.length >= 9 ? state.items.concat(state.items) : state.items;
+        track.innerHTML = list.map((it) => `
+          <article class="chain-card frame-${escapeHtml(it.frame || "bicolor")}">
+            <img src="${it.photo}" alt="Фото" />
+            ${it.author ? `<div class="card-author">${escapeHtml(it.author)}</div>` : ""}
+            <div class="card-caption">${escapeHtml(it.caption || "")}</div>
+          </article>
+        `).join("");
+        if (state.items.length >= 9) {
+          track.style.setProperty("--scroll-dur", Math.max(28, state.items.length * 4) + "s");
+          track.classList.add("scrolling");
+        } else {
+          track.classList.remove("scrolling");
+        }
+      }
+
+      function renderAdminLists() {
+        const qEl = document.getElementById("queueList");
+        const pEl = document.getElementById("pubList");
+        if (!qEl || !pEl) return;
+
+        qEl.innerHTML = state.queue.length ? state.queue.map((it) => `
+          <div class="queue-item">
+            <img src="${it.photo}" alt="" />
+            <div style="flex:1;">
+              <div><strong>${escapeHtml(it.author || "Без імені")}</strong></div>
+              <div class="muted">${escapeHtml(it.caption || "")}</div>
+              <div class="row">
+                <button class="btn btn-green" data-approve="${it.id}">Додати в ланцюг</button>
+                <button class="btn btn-red" data-reject="${it.id}">Відхилити</button>
+              </div>
+            </div>
+          </div>
+        `).join("") : `<div class="muted">Черга порожня.</div>`;
+
+        pEl.innerHTML = state.items.length ? state.items.map((it) => `
+          <div class="pub-item">
+            <img src="${it.photo}" alt="" />
+            <div style="flex:1;">
+              <div><strong>${escapeHtml(it.author || "Без імені")}</strong></div>
+              <div class="muted">${escapeHtml(it.caption || "")}</div>
+            </div>
+            <button class="btn btn-red" data-del="${it.id}">Видалити</button>
+          </div>
+        `).join("") : `<div class="muted">Немає опублікованих карток.</div>`;
+
+        qEl.querySelectorAll("[data-approve]").forEach((b) => {
+          b.onclick = () => {
+            const id = b.dataset.approve;
+            const item = state.queue.find((x) => x.id === id);
+            state.queue = state.queue.filter((x) => x.id !== id);
+            if (item && !state.items.some((x) => x.id === id)) state.items.unshift(item);
+            saveState(false);
+            sendToHostOrLocal({ type: "approve", id });
+            renderAdminLists();
+          };
+        });
+        qEl.querySelectorAll("[data-reject]").forEach((b) => {
+          b.onclick = () => {
+            const id = b.dataset.reject;
+            state.queue = state.queue.filter((x) => x.id !== id);
+            saveState(false);
+            sendToHostOrLocal({ type: "reject", id });
+            renderAdminLists();
+          };
+        });
+        pEl.querySelectorAll("[data-del]").forEach((b) => {
+          b.onclick = () => {
+            const id = b.dataset.del;
+            state.items = state.items.filter((x) => x.id !== id);
+            saveState(false);
+            sendToHostOrLocal({ type: "delete-item", id });
+            renderAdminLists();
+          };
+        });
+      }
+
+      function startSparks() {
+        const canvas = document.getElementById("sparksCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let w = (canvas.width = innerWidth);
+        let h = (canvas.height = innerHeight);
+        addEventListener("resize", () => {
+          w = canvas.width = innerWidth;
+          h = canvas.height = innerHeight;
+        });
+        const sparks = Array.from({ length: 42 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.5 + Math.random() * 3.2,
+          vy: 0.25 + Math.random() * 0.6,
+          a: 0.25 + Math.random() * 0.65
+        }));
+        function loop() {
+          ctx.clearRect(0, 0, w, h);
+          for (const p of sparks) {
+            p.y -= p.vy;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            ctx.fillStyle = `rgba(255, 204, 0, ${p.a})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(loop);
+        }
+        loop();
+      }
+    })();
+  </script>
 </body>
 </html>
