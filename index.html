@@ -4,397 +4,707 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ланцюг Єдності 🇺🇦</title>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
+:root{--blue:#0755a2;--yellow:#ffd43b;--ink:#17334d}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#e8f4ff,#fff6d8);
- color:#17334d;
-}
-header{text-align:center;padding:25px 12px}
-h1{color:#0755a2;font-size:clamp(30px,5vw,55px);margin:0}
-header p{font-size:19px}
-.panel{
- max-width:850px;margin:20px auto;padding:22px;
- background:white;border-radius:18px;
- box-shadow:0 8px 25px #12345620;
-}
-input,textarea,button{font:inherit;width:100%;padding:12px;margin:6px 0;border-radius:9px}
-input,textarea{border:1px solid #bdcede}
-textarea{min-height:90px}
-button{border:0;background:#0755a2;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#1676c9}
-.secondary{background:#ffd43b;color:#493600}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);
+background:linear-gradient(135deg,#e8f4ff,#fff6d8);min-height:100vh}
 .hidden{display:none!important}
+header{text-align:center;padding:25px 12px}
+h1{font-size:clamp(30px,5vw,58px);color:var(--blue);margin:0}
+header p{font-size:20px}
+.panel{max-width:850px;margin:20px auto;padding:22px;background:white;
+border-radius:18px;box-shadow:0 5px 25px #12345622}
+label{display:block;font-weight:bold;margin-top:14px}
+input,textarea,select,button{width:100%;padding:12px;margin-top:6px;
+font:inherit;border-radius:9px}
+input,textarea,select{border:1px solid #bdcede}
+textarea{min-height:85px}
+button{border:0;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+button.secondary{background:var(--yellow);color:#493600}
+button.ghost{background:#eef4fa;color:var(--ink)}
+button.danger{background:#b52b2b}
+.status{padding:12px;background:#e9f4ff;border-radius:9px;margin:12px 0;
+overflow-wrap:anywhere}
+.ok{background:#e8f7ec;color:#185b2b}
+.bad{background:#fff0ef;color:#922b25}
+.row{display:flex;gap:12px}
+.row>*{flex:1}
+.small{font-size:13px;color:#60758a}
+hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 #display{text-align:center;min-height:100vh;overflow:hidden}
-.ribbon{
- position:relative;height:115px;margin-top:15px;
-}
-.ribbon svg{width:110%;height:150px;position:absolute;left:-5%;top:0}
-.track{
- position:relative;display:flex;justify-content:center;
- align-items:flex-start;gap:22px;flex-wrap:wrap;
- padding:75px 15px 35px;
-}
-.card{
- position:relative;width:clamp(135px,17vw,205px);
- aspect-ratio:9/13;background:#fffdf7;padding:9px;
- border-radius:5px;
- box-shadow:0 8px 20px #001c3c40;
- transform-origin:50% -20px;
- animation:swing 4s ease-in-out infinite;
-}
+.track{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;padding:45px 15px}
+.card{width:clamp(145px,17vw,200px);aspect-ratio:9/13;background:#fff;
+padding:9px;box-shadow:0 8px 20px #001c3c40;position:relative;
+animation:swing 4s ease-in-out infinite}
 .card:nth-child(even){animation-delay:-1.5s}
-.card:before{
- content:"";position:absolute;z-index:2;
- top:-18px;left:50%;transform:translateX(-50%);
- width:27px;height:43px;border-radius:5px;
- background:linear-gradient(90deg,#1764b5 50%,#ffd43b 50%);
- box-shadow:0 3px 5px #0004;
-}
-.card img{width:100%;height:68%;object-fit:cover}
-.card strong{display:block;color:#0755a2;margin-top:9px;font-size:14px}
-.card p{font-size:12px;line-height:1.35;margin:5px 0}
-@keyframes swing{
- 0%,100%{transform:rotate(-1.5deg)}
- 50%{transform:rotate(1.5deg)}
-}
-.admin-list{margin-top:20px}
-.item{display:flex;gap:12px;border-bottom:1px solid #ddd;padding:12px 0}
-.item img{width:65px;height:85px;object-fit:cover}
-.item div{flex:1}
-.item button{width:auto;padding:8px 12px}
+.card:before{content:"";position:absolute;top:-17px;left:50%;
+transform:translateX(-50%);width:27px;height:40px;
+background:linear-gradient(90deg,#1764b5 50%,#ffd43b 50%);border-radius:5px}
+.card img{width:100%;height:68%;object-fit:cover;background:#eee}
+.card strong{display:block;color:var(--blue);margin-top:8px}
+.card p{font-size:12px;overflow-wrap:anywhere}
+.frame-blue{outline:5px solid #1764b5}
+.frame-yellow{outline:5px solid #ffd43b}
+.frame-white{outline:5px solid white;border:1px solid #c9a227}
+.frame-bicolor{border:5px solid transparent;
+background:linear-gradient(white,white) padding-box,
+linear-gradient(90deg,#1764b5 50%,#ffd43b 50%) border-box}
+@keyframes swing{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+#qrCorner{position:fixed;right:12px;bottom:12px;background:white;
+padding:8px;border-radius:10px;z-index:5;width:120px}
+#qrCorner canvas,#qrCorner img{width:100%!important;height:auto!important}
+#qrCorner small{display:block;font-size:10px}
 #qr{display:flex;justify-content:center;margin:15px}
-.status{padding:10px;background:#e9f4ff;border-radius:8px;margin:10px 0}
+#qr canvas,#qr img{max-width:100%}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ddd}
+.item img{width:70px;height:90px;object-fit:cover}
+.item .info{flex:1;min-width:0;overflow-wrap:anywhere}
+.item button{width:auto;padding:8px;margin-right:5px}
+.preview{max-width:100%;max-height:220px;display:none;margin:10px auto}
 @media(max-width:600px){
- .track{gap:12px}
- .card{width:27vw}
- .panel{margin:12px;padding:15px}
+.panel{margin:10px;padding:15px}
+.row{flex-direction:column;gap:0}
+.card{width:42vw}
+#qrCorner{width:90px}
 }
 </style>
 </head>
 <body>
 
-<!-- ГОЛОВНИЙ ЕКРАН -->
 <section id="display" class="hidden">
- <header>
-  <h1 id="screenTitle">Ланцюг Єдності 🇺🇦</h1>
-  <p id="screenSubtitle">Єднаємо Україну серцями!</p>
- </header>
-
- <div class="ribbon">
-  <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
-   <path d="M0 45 Q360 125 720 65 T1440 55"
-    fill="none" stroke="#092f62" stroke-width="24" opacity=".2"/>
-   <path d="M0 35 Q360 115 720 55 T1440 45"
-    fill="none" stroke="#1764b5" stroke-width="19" stroke-linecap="round"/>
-   <path d="M0 48 Q360 128 720 68 T1440 58"
-    fill="none" stroke="#ffd43b" stroke-width="9" stroke-linecap="round"/>
-  </svg>
- </div>
- <div class="track" id="track"></div>
- <p id="count">0 учасників 💙💛</p>
+<header>
+<h1 id="screenTitle">Ланцюг Єдності 🇺🇦</h1>
+<p id="screenSubtitle">Єднаємо Україну серцями!</p>
+</header>
+<div class="track" id="track"></div>
+<h3 id="count">0 учасників 💙💛</h3>
+<div id="qrCorner"><div id="screenQR"></div><small>Додай свою картку</small></div>
 </section>
 
-<!-- ПАНЕЛЬ АДМІНІСТРАТОРА -->
 <section id="admin" class="panel hidden">
- <h2>Панель організатора 🇺🇦</h2>
+<h2>Панель організатора 🇺🇦</h2>
+<div id="connectionStatus" class="status">Підключення…</div>
 
- <label>Заголовок</label>
- <input id="title" value="Ланцюг Єдності 🇺🇦">
+<label>Заголовок</label>
+<input id="title" value="Ланцюг Єдності 🇺🇦" maxlength="100">
 
- <label>Підзаголовок</label>
- <input id="subtitle" value="Єднаємо Україну серцями!">
+<label>Підзаголовок</label>
+<input id="subtitle" value="Єднаємо Україну серцями!" maxlength="160">
 
- <label>Кількість карток на екрані</label>
- <input id="pageSize" type="number" min="1" max="8" value="5">
+<div class="row">
+<div><label>Карток на екрані</label>
+<input id="pageSize" type="number" min="1" max="12" value="5"></div>
+<div><label>Інтервал перемикання (сек.)</label>
+<input id="interval" type="number" min="3" max="60" value="7"></div>
+</div>
 
- <label>Інтервал перемикання (сек.)</label>
- <input id="interval" type="number" min="3" max="60" value="7">
+<button id="saveSettings">Зберегти налаштування</button>
+<div class="row">
+<button class="secondary" id="openDisplay">Відкрити екран</button>
+<button class="ghost" id="newRoom">Нова кімната</button>
+</div>
 
- <button onclick="saveSettings()">Зберегти налаштування</button>
- <button class="secondary" onclick="openDisplay()">Відкрити екран</button>
+<hr>
+<h3>Посилання для учасників</h3>
+<input id="joinLink" readonly>
+<button id="copyLink">Копіювати посилання</button>
+<div id="qr"></div>
 
- <hr>
- <h3>Посилання для учасників</h3>
- <input id="joinLink" readonly>
- <button onclick="copyLink()">Копіювати посилання</button>
- <div id="qr"></div>
+<hr>
+<h3>Модерація</h3>
+<label><input id="auto" type="checkbox" style="width:auto">
+Автоматична публікація</label>
 
- <hr>
- <h3>Модерація</h3>
- <label><input id="auto" type="checkbox" style="width:auto"> Автоматична публікація</label>
- <p>Очікують: <b id="pendingCount">0</b></p>
- <p>Опубліковано: <b id="publishedCount">0</b></p>
- <button onclick="approveAll()">Опублікувати всі</button>
+<p>Очікують: <b id="pendingCount">0</b> ·
+Опубліковано: <b id="publishedCount">0</b></p>
 
- <div class="admin-list">
-  <h3>Очікують підтвердження</h3>
-  <div id="pendingList"></div>
- </div>
- <div class="admin-list">
-  <h3>Опубліковані картки</h3>
-  <div id="publishedList"></div>
- </div>
- <button style="background:#b52b2b" onclick="clearAll()">Видалити всі картки</button>
+<button id="approveAll">Опублікувати всі</button>
+
+<h3>Очікують підтвердження</h3>
+<div id="pendingList"></div>
+
+<h3>Опубліковані картки</h3>
+<div id="publishedList"></div>
+
+<button class="danger" id="clearAll">Видалити всі картки</button>
 </section>
 
-<!-- ФОРМА УЧАСНИКА -->
 <section id="join" class="panel hidden">
- <h2>Додай свою ланку єдності 💙💛</h2>
- <form id="form">
-  <label>Твоє ім'я</label>
-  <input id="name" maxlength="40" required placeholder="Як тебе звати?">
+<h2>Додай свою ланку єдності 💙💛</h2>
+<div id="joinStatus" class="status">Підключення до організатора…</div>
 
-  <label>Побажання Україні</label>
-  <textarea id="message" maxlength="180" required placeholder="Напиши теплі слова Україні..."></textarea>
+<form id="form">
+<label>Твоє ім'я або ім'я та клас</label>
+<input id="name" maxlength="20" required placeholder="Як тебе звати?">
 
-  <label>Твоє фото</label>
-  <input id="photo" type="file" accept="image/*" required>
-  <img id="preview" style="display:none;max-width:100%;max-height:180px">
+<label>Побажання Україні</label>
+<textarea id="message" maxlength="40" required></textarea>
+<div style="text-align:right"><span id="messageCount">0</span>/40</div>
 
-  <button type="submit">Надіслати картку 💙💛</button>
- </form>
- <div id="result" class="status hidden"></div>
+<label>Твоє фото</label>
+<input id="photo" type="file" accept="image/*" capture="user" required>
+<img id="preview" class="preview" alt="Попередній перегляд">
+
+<label>Колір рамки</label>
+<select id="frame">
+<option value="frame-bicolor">Синьо-жовта</option>
+<option value="frame-blue">Синя</option>
+<option value="frame-yellow">Жовта</option>
+<option value="frame-white">Біло-золота</option>
+</select>
+
+<button id="sendButton" type="submit">Надіслати картку 💙💛</button>
+</form>
+<div id="result" class="status hidden"></div>
+<p class="small">Фото зменшується перед надсиланням. Повторна відправка доступна через 30 секунд.</p>
 </section>
 
 <script>
-const params=new URLSearchParams(location.search);
-const mode=params.get("mode")||"admin";
-const room=params.get("room")||"unity-day";
-const KEY="unity-"+room;
-let data=JSON.parse(localStorage.getItem(KEY)||'{"title":"Ланцюг Єдності 🇺🇦","subtitle":"Єднаємо Україну серцями!","pageSize":5,"interval":7,"auto":false,"pending":[],"published":[]}');
-let photoData="";
-let page=0;
-let timer=null;
+(() => {
+"use strict";
 
-function persist(){
- localStorage.setItem(KEY,JSON.stringify(data));
- render();
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const mode = params.get("admin") === "1" ? "admin" :
+             params.get("display") === "1" ? "display" : "join";
+
+let room = sanitizeRoom(params.get("room") || "");
+if (!room && mode === "admin") {
+ room = generateRoomId();
+ const u = new URL(location.href);
+ u.searchParams.set("room", room);
+ history.replaceState(null, "", u.toString());
 }
 
-function render(){
- if(mode==="display") renderDisplay();
- if(mode==="admin") renderAdmin();
-}
+const defaults = {
+ title: "Ланцюг Єдності 🇺🇦",
+ subtitle: "Єднаємо Україну серцями!",
+ pageSize: 5,
+ interval: 7,
+ auto: false,
+ pending: [],
+ published: []
+};
 
-function compress(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>{
-   const img=new Image();
-   img.onload=()=>{
-    const scale=Math.min(1,380/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.round(img.width*scale);
-    canvas.height=Math.round(img.height*scale);
-    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL("image/jpeg",.7));
-   };
-   img.onerror=reject;
-   img.src=reader.result;
+let data = loadData();
+let peer = null;
+let hostConn = null;
+let connections = new Set();
+let photoData = "";
+let lastSent = 0;
+let cooldownTimer = null;
+let page = 0;
+let carouselTimer = null;
+let reconnectTimer = null;
+
+function sanitizeRoom(val) {
+ return val.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32);
+}
+function generateRoomId() {
+ return Math.random().toString(36).slice(2, 8) + "-" + Date.now().toString(36).slice(-3);
+}
+function storageKey() {
+ return "unity-data-" + room;
+}
+function loadData() {
+ if (!room) return { ...defaults };
+ try {
+  const parsed = JSON.parse(localStorage.getItem(storageKey()) || "{}");
+  return {
+   ...defaults,
+   ...parsed,
+   pending: Array.isArray(parsed.pending) ? parsed.pending : [],
+   published: Array.isArray(parsed.published) ? parsed.published : []
   };
-  reader.onerror=reject;
+ } catch (e) {
+  return { ...defaults };
+ }
+}
+function saveData() {
+ if (!room) return;
+ try {
+  localStorage.setItem(storageKey(), JSON.stringify(data));
+ } catch (e) {
+  if (mode === "admin") {
+   status($("connectionStatus"), "Увага: локальне сховище заповнене, частина карток може не зберегтися після перезавантаження.", "bad");
+  }
+ }
+}
+function status(el, text, kind = "") {
+ el.textContent = text;
+ el.className = "status " + kind;
+}
+function baseURL() {
+ return location.origin + location.pathname;
+}
+function link(flag) {
+ const u = new URL(baseURL());
+ u.searchParams.set("room", room);
+ if (flag) u.searchParams.set(flag, "1");
+ return u.toString();
+}
+function makeQR(el, url, size) {
+ el.innerHTML = "";
+ if (window.QRCode) {
+  new QRCode(el, { text: url, width: size, height: size });
+ } else {
+  el.textContent = "QR-бібліотека не завантажилась. Скопіюйте посилання.";
+ }
+}
+function isValidFrame(frame) {
+ return ["frame-bicolor", "frame-blue", "frame-yellow", "frame-white"].includes(frame);
+}
+
+/* HOST */
+function startHost() {
+ if (!window.Peer) {
+  status($("connectionStatus"), "PeerJS не завантажився. Перевірте інтернет.", "bad");
+  return;
+ }
+ if (peer) peer.destroy();
+ connections.clear();
+
+ peer = new Peer("unity-" + room, { debug: 0 });
+
+ peer.on("open", id => {
+  status($("connectionStatus"), "Кімната активна: " + id, "ok");
+  broadcast();
+ });
+
+ peer.on("connection", conn => {
+  connections.add(conn);
+  conn.on("open", () => {
+   conn.send({ type: "state", data });
+   status($("connectionStatus"), "Кімната активна · пристроїв: " + connections.size, "ok");
+  });
+  conn.on("data", msg => handleMessage(conn, msg));
+  conn.on("close", () => {
+   connections.delete(conn);
+   status($("connectionStatus"), "Кімната активна · пристроїв: " + connections.size, "ok");
+  });
+  conn.on("error", () => {
+   connections.delete(conn);
+  });
+ });
+
+ peer.on("error", err => {
+  const text = err.type === "unavailable-id"
+   ? "Ця кімната вже зайнята іншим організатором. Натисніть «Нова кімната»."
+   : "Помилка PeerJS: " + err.type;
+  status($("connectionStatus"), text, "bad");
+ });
+
+ peer.on("disconnected", () => {
+  status($("connectionStatus"), "Відновлення зв'язку…", "bad");
+  if (peer && !peer.destroyed) peer.reconnect();
+ });
+}
+
+function broadcast() {
+ for (const c of connections) {
+  if (c.open) {
+   try { c.send({ type: "state", data }); } catch (e) {}
+  }
+ }
+ renderAdmin();
+}
+
+/* CLIENT CONNECTION */
+function connectHost() {
+ if (!window.Peer) {
+  status($("joinStatus"), "PeerJS не завантажився. Перевірте інтернет.", "bad");
+  return;
+ }
+ peer = new Peer();
+
+ peer.on("open", () => {
+  openConnection();
+ });
+
+ peer.on("error", err => {
+  if (mode === "join") {
+   status($("joinStatus"), "Помилка зв'язку: " + err.type + ". Повторна спроба…", "bad");
+  }
+  retry();
+ });
+
+ function openConnection() {
+  if (hostConn && hostConn.open) return;
+  hostConn = peer.connect("unity-" + room, { reliable: true });
+  hostConn.on("open", () => {
+   if (mode === "join") {
+    status($("joinStatus"), "З'єднання з організатором встановлено.", "ok");
+   }
+  });
+  hostConn.on("data", msg => {
+   if (!msg || typeof msg !== "object") return;
+   if (msg.type === "state" && msg.data) {
+    data = {
+     ...defaults,
+     ...msg.data,
+     pending: Array.isArray(msg.data.pending) ? msg.data.pending : [],
+     published: Array.isArray(msg.data.published) ? msg.data.published : []
+    };
+    if (mode === "display") renderDisplay();
+   }
+   if (msg.type === "result") {
+    status($("result"), msg.message, msg.ok ? "ok" : "bad");
+    $("result").classList.remove("hidden");
+   }
+  });
+  hostConn.on("close", () => {
+   if (mode === "join") {
+    status($("joinStatus"), "Зв'язок втрачено. Підключення…", "bad");
+   }
+   retry();
+  });
+ }
+
+ function retry() {
+  clearTimeout(reconnectTimer);
+  reconnectTimer = setTimeout(() => {
+   if (peer && !peer.destroyed) {
+    if (peer.disconnected) peer.reconnect();
+    else openConnection();
+   }
+  }, 3000);
+ }
+}
+
+/* MESSAGES */
+function handleMessage(conn, msg) {
+ if (!msg || typeof msg !== "object") return;
+ if (msg.type === "submit" && msg.item) {
+  const raw = msg.item;
+  const photo = typeof raw.photo === "string" && raw.photo.startsWith("data:image/") ? raw.photo : "";
+  const item = {
+   id: String(raw.id || (Date.now() + Math.random().toString(36).slice(2))).slice(0, 64),
+   name: String(raw.name || "").trim().slice(0, 20),
+   message: String(raw.message || "").trim().slice(0, 40),
+   photo,
+   frame: isValidFrame(raw.frame) ? raw.frame : "frame-bicolor"
+  };
+  if (!item.name || !item.message || !item.photo) return;
+
+  if (data.auto) data.published.unshift(item);
+  else data.pending.unshift(item);
+
+  saveData();
+  broadcast();
+
+  try {
+   conn.send({
+    type: "result",
+    ok: true,
+    message: data.auto
+     ? "Дякуємо! Картку опубліковано."
+     : "Дякуємо! Картку надіслано організатору на модерацію."
+   });
+  } catch (e) {}
+ }
+}
+
+function sendHost(msg) {
+ if (!hostConn || !hostConn.open) return false;
+ try {
+  hostConn.send(msg);
+  return true;
+ } catch (e) {
+  return false;
+ }
+}
+
+/* PHOTO */
+function compress(file) {
+ return new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => {
+   const img = new Image();
+   img.onload = () => {
+    const scale = Math.min(1, 380 / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    resolve(canvas.toDataURL("image/jpeg", 0.7));
+   };
+   img.onerror = reject;
+   img.src = reader.result;
+  };
+  reader.onerror = reject;
   reader.readAsDataURL(file);
  });
 }
 
-document.getElementById("photo").addEventListener("change",async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  photoData=await compress(file);
-  const preview=document.getElementById("preview");
-  preview.src=photoData;
-  preview.style.display="block";
- }catch{
-  alert("Не вдалося завантажити фото");
- }
-});
-
-document.getElementById("form").addEventListener("submit",e=>{
- e.preventDefault();
- if(!photoData){alert("Додайте фото");return}
- const item={
-  id:Date.now(),
-  name:document.getElementById("name").value.trim(),
-  message:document.getElementById("message").value.trim(),
-  photo:photoData
- };
- if(data.auto)data.published.unshift(item);
- else data.pending.unshift(item);
- persist();
- document.getElementById("result").textContent="Дякуємо! Картку додано.";
- document.getElementById("result").classList.remove("hidden");
- e.target.reset();
- photoData="";
- document.getElementById("preview").style.display="none";
-});
-
-function makeCard(item){
- const card=document.createElement("article");
- card.className="card";
- const img=document.createElement("img");
- img.src=item.photo;
- const name=document.createElement("strong");
- name.textContent=item.name;
- const message=document.createElement("p");
- message.textContent=item.message;
- card.append(img,name,message);
- return card;
+/* DISPLAY */
+function card(item) {
+ const el = document.createElement("article");
+ el.className = "card " + (isValidFrame(item.frame) ? item.frame : "frame-bicolor");
+ const img = document.createElement("img");
+ img.src = item.photo;
+ img.alt = "Фото учасника";
+ const name = document.createElement("strong");
+ name.textContent = item.name;
+ const msg = document.createElement("p");
+ msg.textContent = item.message;
+ el.append(img, name, msg);
+ return el;
 }
 
-function renderDisplay(){
- document.getElementById("screenTitle").textContent=data.title;
- document.getElementById("screenSubtitle").textContent=data.subtitle;
- document.getElementById("count").textContent=data.published.length+" учасників 💙💛";
- const track=document.getElementById("track");
- track.innerHTML="";
- if(!data.published.length){
-  track.textContent="Тут з'являться ваші картки єдності 💙💛";
+function renderDisplay() {
+ $("screenTitle").textContent = data.title || defaults.title;
+ $("screenSubtitle").textContent = data.subtitle || "";
+ $("count").textContent = data.published.length + " учасників 💙💛";
+ const track = $("track");
+ track.innerHTML = "";
+ if (!data.published.length) {
+  track.textContent = "Тут з'являться ваші картки єдності 💙💛";
+  page = 0;
   return;
  }
- const size=Math.max(1,Number(data.pageSize)||5);
- const pages=Math.ceil(data.published.length/size);
- page%=pages;
- data.published.slice(page*size,(page+1)*size).forEach(item=>track.append(makeCard(item)));
+ const size = Math.max(1, Math.min(12, Number(data.pageSize) || 5));
+ const pages = Math.ceil(data.published.length / size);
+ page = ((page % pages) + pages) % pages;
+ data.published.slice(page * size, (page + 1) * size).forEach(x => track.append(card(x)));
 }
 
-function startCarousel(){
- clearInterval(timer);
- timer=setInterval(()=>{
-  if(data.published.length>(Number(data.pageSize)||5)){
+function startCarousel() {
+ clearInterval(carouselTimer);
+ const delay = Math.max(3, Math.min(60, Number(data.interval) || 7)) * 1000;
+ carouselTimer = setInterval(() => {
+  const size = Math.max(1, Math.min(12, Number(data.pageSize) || 5));
+  if (data.published.length > size) {
    page++;
    renderDisplay();
   }
- },Math.max(3,Number(data.interval)||7)*1000);
+ }, delay);
 }
 
-function renderAdmin(){
- document.getElementById("title").value=data.title;
- document.getElementById("subtitle").value=data.subtitle;
- document.getElementById("pageSize").value=data.pageSize;
- document.getElementById("interval").value=data.interval;
- document.getElementById("auto").checked=data.auto;
- document.getElementById("pendingCount").textContent=data.pending.length;
- document.getElementById("publishedCount").textContent=data.published.length;
- document.getElementById("pendingList").innerHTML="";
- document.getElementById("publishedList").innerHTML="";
- data.pending.forEach(item=>addAdminItem(item,true));
- data.published.forEach(item=>addAdminItem(item,false));
+/* ADMIN */
+function renderAdmin() {
+ if (mode !== "admin") return;
+ $("pendingCount").textContent = data.pending.length;
+ $("publishedCount").textContent = data.published.length;
+ $("pendingList").innerHTML = "";
+ $("publishedList").innerHTML = "";
+ data.pending.forEach(x => adminItem(x, true));
+ data.published.forEach(x => adminItem(x, false));
 }
 
-function addAdminItem(item,isPending){
- const box=document.createElement("div");
- box.className="item";
- const img=document.createElement("img");
- img.src=item.photo;
- const info=document.createElement("div");
- const title=document.createElement("b");
- title.textContent=item.name;
- const message=document.createElement("p");
- message.textContent=item.message;
- info.append(title,message);
- if(isPending){
-  const approve=document.createElement("button");
-  approve.textContent="Опублікувати";
-  approve.onclick=()=>approveOne(item.id);
+function adminItem(item, pending) {
+ const box = document.createElement("div");
+ box.className = "item";
+ const img = document.createElement("img");
+ img.src = item.photo;
+ img.alt = "Фото картки";
+ const info = document.createElement("div");
+ info.className = "info";
+ const name = document.createElement("b");
+ name.textContent = item.name;
+ const message = document.createElement("p");
+ message.textContent = item.message;
+ info.append(name, message);
+
+ if (pending) {
+  const approve = document.createElement("button");
+  approve.textContent = "Опублікувати";
+  approve.onclick = () => approveOne(item.id);
   info.append(approve);
  }
- const remove=document.createElement("button");
- remove.textContent="Видалити";
- remove.style.background="#b52b2b";
- remove.onclick=()=>removeOne(item.id,isPending);
- info.append(remove);
- box.append(img,info);
- document.getElementById(isPending?"pendingList":"publishedList").append(box);
+
+ const del = document.createElement("button");
+ del.className = "danger";
+ del.textContent = "Видалити";
+ del.onclick = () => removeOne(item.id, pending);
+ info.append(del);
+
+ box.append(img, info);
+ $(pending ? "pendingList" : "publishedList").append(box);
 }
 
-function approveOne(id){
- const index=data.pending.findIndex(x=>x.id===id);
- if(index<0)return;
- data.published.unshift(data.pending.splice(index,1)[0]);
- persist();
+function approveOne(id) {
+ const i = data.pending.findIndex(x => x.id === id);
+ if (i < 0) return;
+ data.published.unshift(data.pending.splice(i, 1)[0]);
+ saveData();
+ broadcast();
 }
 
-function removeOne(id,isPending){
- const key=isPending?"pending":"published";
- data[key]=data[key].filter(x=>x.id!==id);
- persist();
+function removeOne(id, pending) {
+ const key = pending ? "pending" : "published";
+ data[key] = data[key].filter(x => x.id !== id);
+ saveData();
+ broadcast();
 }
 
-function approveAll(){
- data.published.unshift(...data.pending);
- data.pending=[];
- persist();
+/* INITIALIZATION */
+function initAdmin() {
+ $("admin").classList.remove("hidden");
+ $("joinLink").value = link("");
+ makeQR($("qr"), link(""), 180);
+ $("title").value = data.title;
+ $("subtitle").value = data.subtitle;
+ $("pageSize").value = data.pageSize;
+ $("interval").value = data.interval;
+ $("auto").checked = Boolean(data.auto);
+ renderAdmin();
+ startHost();
 }
 
-function clearAll(){
- if(!confirm("Видалити всі картки?"))return;
- data.pending=[];
- data.published=[];
- page=0;
- persist();
+function initDisplay() {
+ $("display").classList.remove("hidden");
+ makeQR($("screenQR"), link(""), 105);
+ renderDisplay();
+ startCarousel();
+ connectHost();
 }
 
-function saveSettings(){
- data.title=document.getElementById("title").value;
- data.subtitle=document.getElementById("subtitle").value;
- data.pageSize=Math.max(1,Math.min(8,Number(document.getElementById("pageSize").value)||5));
- data.interval=Math.max(3,Math.min(60,Number(document.getElementById("interval").value)||7));
- data.auto=document.getElementById("auto").checked;
- persist();
- alert("Збережено!");
+function initJoin() {
+ $("join").classList.remove("hidden");
+ connectHost();
 }
 
-function openDisplay(){
- const url=new URL(location.href);
- url.searchParams.set("mode","display");
- window.open(url.toString(),"_blank");
-}
-
-function makeJoinLink(){
- const url=new URL(location.href);
- url.searchParams.set("mode","join");
- url.searchParams.set("room",room);
- return url.toString();
-}
-
-function copyLink(){
- const input=document.getElementById("joinLink");
- input.select();
- document.execCommand("copy");
- alert("Посилання скопійовано");
-}
-
-function init(){
- if(mode==="display"){
-  document.getElementById("display").classList.remove("hidden");
-  renderDisplay();
-  startCarousel();
- }else if(mode==="join"){
-  document.getElementById("join").classList.remove("hidden");
- }else{
-  document.getElementById("admin").classList.remove("hidden");
-  document.getElementById("joinLink").value=makeJoinLink();
-  renderAdmin();
-  if(window.QRCode){
-   new QRCode(document.getElementById("qr"),{text:makeJoinLink(),width:180,height:180});
-  }else{
-   document.getElementById("qr").textContent="QR-код недоступний. Скопіюйте посилання.";
-  }
- }
-}
-
-window.addEventListener("storage",e=>{
- if(e.key===KEY){
-  data=JSON.parse(e.newValue||"{}");
-  render();
+/* EVENTS */
+$("photo").addEventListener("change", async e => {
+ const file = e.target.files && e.target.files[0];
+ if (!file || !file.type.startsWith("image/")) return;
+ try {
+  photoData = await compress(file);
+  $("preview").src = photoData;
+  $("preview").style.display = "block";
+ } catch (err) {
+  alert("Не вдалося обробити фото.");
  }
 });
 
-init();
+$("message").addEventListener("input", () => {
+ $("messageCount").textContent = $("message").value.length;
+});
+
+$("form").addEventListener("submit", e => {
+ e.preventDefault();
+ const remaining = 30000 - (Date.now() - lastSent);
+ if (lastSent && remaining > 0) {
+  status($("result"), `Зачекайте ${Math.ceil(remaining / 1000)} сек. перед наступною відправкою.`, "bad");
+  $("result").classList.remove("hidden");
+  return;
+ }
+ if (!photoData) {
+  alert("Додайте фото");
+  return;
+ }
+ if (!hostConn || !hostConn.open) {
+  status($("result"), "Немає зв'язку з організатором. Спробуйте пізніше.", "bad");
+  $("result").classList.remove("hidden");
+  return;
+ }
+
+ const item = {
+  id: Date.now().toString() + Math.random().toString(36).slice(2),
+  name: $("name").value.trim().slice(0, 20),
+  message: $("message").value.trim().slice(0, 40),
+  photo: photoData,
+  frame: $("frame").value
+ };
+ if (!item.name || !item.message) return;
+
+ if (!sendHost({ type: "submit", item })) {
+  alert("Не вдалося надіслати картку.");
+  return;
+ }
+
+ lastSent = Date.now();
+ $("sendButton").disabled = true;
+ clearTimeout(cooldownTimer);
+ cooldownTimer = setTimeout(() => {
+  $("sendButton").disabled = false;
+ }, 30000);
+
+ $("result").classList.remove("hidden");
+ status($("result"), "Картку надіслано. Очікуйте підтвердження організатора…", "ok");
+ e.target.reset();
+ photoData = "";
+ $("preview").removeAttribute("src");
+ $("preview").style.display = "none";
+ $("messageCount").textContent = "0";
+});
+
+$("saveSettings").onclick = () => {
+ const prevInterval = Number(data.interval) || 7;
+ data.title = $("title").value.trim() || defaults.title;
+ data.subtitle = $("subtitle").value.trim();
+ data.pageSize = Math.max(1, Math.min(12, Number($("pageSize").value) || 5));
+ data.interval = Math.max(3, Math.min(60, Number($("interval").value) || 7));
+ data.auto = $("auto").checked;
+ saveData();
+ broadcast();
+ if (data.interval !== prevInterval) startCarousel();
+};
+
+$("auto").onchange = () => {
+ data.auto = $("auto").checked;
+ saveData();
+ broadcast();
+};
+
+$("approveAll").onclick = () => {
+ data.published.unshift(...data.pending);
+ data.pending = [];
+ saveData();
+ broadcast();
+};
+
+$("clearAll").onclick = () => {
+ if (!confirm("Видалити всі картки?")) return;
+ data.pending = [];
+ data.published = [];
+ saveData();
+ broadcast();
+};
+
+$("openDisplay").onclick = () => {
+ window.open(link("display"), "_blank", "noopener");
+};
+
+$("newRoom").onclick = () => {
+ if (!confirm("Створити нову кімнату? Поточне з'єднання з учасниками перерветься.")) return;
+ room = generateRoomId();
+ const u = new URL(location.href);
+ u.searchParams.set("room", room);
+ history.replaceState(null, "", u.toString());
+ data = { ...defaults, title: $("title").value.trim() || defaults.title, subtitle: $("subtitle").value.trim() };
+ saveData();
+ $("joinLink").value = link("");
+ makeQR($("qr"), link(""), 180);
+ renderAdmin();
+ startHost();
+};
+
+$("copyLink").onclick = async () => {
+ try {
+  await navigator.clipboard.writeText($("joinLink").value);
+  alert("Посилання скопійовано!");
+ } catch (e) {
+  $("joinLink").select();
+  document.execCommand("copy");
+ }
+};
+
+if (!room) {
+ document.body.innerHTML =
+  "<div class='panel'><h2>Немає ID кімнати</h2>" +
+  "<p>Відкрийте посилання, яке надав організатор, або перейдіть у режим організатора (<code>?admin=1</code>).</p></div>";
+ return;
+}
+
+if (mode === "admin") initAdmin();
+else if (mode === "display") initDisplay();
+else initJoin();
+})();
 </script>
 </body>
 </html>
