@@ -28,12 +28,12 @@
         }
 
         @keyframes gentleSway {
-            0%, 100% { transform: rotate(-2.2deg); }
-            50% { transform: rotate(2.2deg); }
+            0%, 100% { transform: rotate(-2.4deg); }
+            50% { transform: rotate(2.4deg); }
         }
         .sway-card {
             animation: gentleSway 4.8s ease-in-out infinite;
-            transform-origin: 50% 0px;
+            transform-origin: 50% 6px;
         }
         .sway-card:nth-child(even) {
             animation-delay: -2.4s;
@@ -57,46 +57,46 @@
             animation-play-state: paused;
         }
 
+        /* Ефектна поява нової картки на вигнутій стрічці */
         @keyframes cardDropIn {
             0% {
                 opacity: 0;
-                transform: translateY(-60px) scale(0.55) rotate(-8deg);
+                transform: translateY(-95px) scale(0.45) rotate(-12deg);
+                filter: brightness(1.4);
             }
-            65% {
+            60% {
                 opacity: 1;
-                transform: translateY(10px) scale(1.06) rotate(2deg);
+                transform: translateY(14px) scale(1.07) rotate(3deg);
+                filter: brightness(1.15);
+            }
+            82% {
+                transform: translateY(-5px) scale(0.98) rotate(-1.5deg);
             }
             100% {
                 opacity: 1;
                 transform: translateY(0) scale(1) rotate(0deg);
+                filter: brightness(1);
             }
         }
         .card-new-anim {
-            animation: cardDropIn 0.75s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
-            transform-origin: 50% 0px;
+            animation: cardDropIn 0.85s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+            transform-origin: 50% 6px;
         }
 
-        .rope-ribbon {
-            position: absolute;
-            left: -2%;
-            right: -2%;
-            top: 0;
-            height: 22px;
-            background: linear-gradient(180deg, #0057b7 0%, #0057b7 50%, #ffd700 50%, #ffd700 100%);
-            box-shadow: 0 8px 20px rgba(0, 50, 120, 0.28);
-            z-index: 1;
+        /* Вигнута стрічка-ланцюг */
+        .curved-ribbon-wrap {
+            position: relative;
+            width: 100%;
         }
-        .rope-ribbon::before {
-            content: '';
+        .curved-ribbon-svg {
             position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(
-                90deg,
-                rgba(255,255,255,0.12) 0px,
-                rgba(255,255,255,0.12) 12px,
-                transparent 12px,
-                transparent 24px
-            );
+            left: -3%;
+            top: -28px;
+            width: 106%;
+            height: 110px;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 8px 16px rgba(0, 45, 110, 0.24));
         }
 
         .pin-clip {
@@ -106,7 +106,7 @@
             border-radius: 5px;
             box-shadow: 0 4px 7px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.45);
             position: absolute;
-            top: -10px;
+            top: -12px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 10;
@@ -188,8 +188,13 @@
         </header>
 
         <main class="relative z-10 flex-1 flex items-center justify-center overflow-hidden w-full">
-            <div class="relative w-full py-1">
-                <div class="rope-ribbon"></div>
+            <div class="curved-ribbon-wrap py-2">
+                <!-- Вигнута синьо-жовта стрічка -->
+                <svg class="curved-ribbon-svg" viewBox="0 0 1440 110" preserveAspectRatio="none">
+                    <path d="M-20,24 Q360,84 720,34 T1460,44" fill="none" stroke="#0057b7" stroke-width="16" stroke-linecap="round"/>
+                    <path d="M-20,39 Q360,99 720,49 T1460,59" fill="none" stroke="#ffd700" stroke-width="12" stroke-linecap="round"/>
+                </svg>
+
                 <div id="chain-viewport" class="relative z-10 w-full overflow-hidden pt-2 pb-10">
                     <div id="chain-track" class="flex items-start justify-center gap-6 sm:gap-8 px-6"></div>
                 </div>
@@ -427,6 +432,14 @@
             'пізда', 'пизда', 'курв', 'мудак', 'долбо', 'гандон', 'залуп', 'урод', 'шлюх', 'лох', 'дебіл', 'дебил', 'ідіот', 'идиот', 'сволоч'
         ];
 
+        function buildRoomUrl(roomId, extra = {}) {
+            const url = new URL(window.location.href);
+            url.search = '';
+            url.searchParams.set('room', roomId);
+            Object.entries(extra).forEach(([k, v]) => url.searchParams.set(k, v));
+            return url.toString();
+        }
+
         function containsBadWords(text) {
             if (!text) return false;
             const normalized = text.toLowerCase().replace(/[^a-zа-яіїєґ0-9]/g, '');
@@ -505,12 +518,19 @@
             }
         }
 
-        function createCardHTML(item, isNew) {
+        // Зміщення картки по вертикалі під вигнуту хвилю
+        function getWaveOffset(index, total) {
+            if (total <= 1) return 10;
+            const norm = index / Math.max(1, total - 1);
+            return Math.round(Math.sin(norm * Math.PI) * 28);
+        }
+
+        function createCardHTML(item, isNew, waveOffset = 0) {
             const author = item.author ? escapeHtml(item.author) : '';
             const caption = item.caption ? escapeHtml(item.caption) : '';
             const animClass = isNew ? 'card-new-anim' : 'sway-card';
             return `
-                <div class="relative shrink-0 w-44 sm:w-52 lg:w-56 pt-4 ${animClass}" data-id="${escapeHtml(item.id)}">
+                <div class="relative shrink-0 w-44 sm:w-52 lg:w-56 pt-4 ${animClass}" style="margin-top:${waveOffset}px" data-id="${escapeHtml(item.id)}">
                     <div class="pin-clip"></div>
                     <div class="bg-white rounded-2xl p-2.5 pb-3.5 ${getFrameClass(item.color)} transition-transform duration-300">
                         <div class="w-full aspect-[4/4.2] rounded-xl overflow-hidden bg-slate-100 mb-2.5">
@@ -564,7 +584,13 @@
             const titleEl = document.getElementById('display-title');
             titleEl.textContent = currentTitle;
 
-            const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('unity_sync_' + roomId) : null;
+            function refreshQRCodes(activeRoomId) {
+                const participantUrl = buildRoomUrl(activeRoomId);
+                const adminUrl = buildRoomUrl(activeRoomId, { admin: '1' });
+                renderQRCode('qr-public', participantUrl, 145);
+                renderQRCode('qr-admin', adminUrl, 200);
+            }
+            refreshQRCodes(roomId);
 
             function saveState() {
                 try {
@@ -592,14 +618,14 @@
                 }
 
                 emptyHint.classList.add('hidden');
-                const cardsHTML = chainItems.map(it => createCardHTML(it, it.id === lastAddedId)).join('');
+                const total = chainItems.length;
+                const cardsHTML = chainItems.map((it, i) => createCardHTML(it, it.id === lastAddedId, getWaveOffset(i, total))).join('');
 
-                if (chainItems.length > 6) {
-                    const dupHTML = chainItems.map(it => createCardHTML(it, false)).join('');
+                if (total > 6) {
+                    const dupHTML = chainItems.map((it, i) => createCardHTML(it, false, getWaveOffset(i, total))).join('');
                     track.innerHTML = cardsHTML + dupHTML;
                     track.className = 'chain-track-animated flex items-start gap-6 sm:gap-8 px-3';
-                    const duration = Math.max(25, chainItems.length * 4.5);
-                    track.style.setProperty('--marquee-duration', duration + 's');
+                    track.style.setProperty('--marquee-duration', Math.max(25, total * 4.5) + 's');
                 } else {
                     track.innerHTML = cardsHTML;
                     track.className = 'flex items-start justify-center gap-6 sm:gap-8 px-6';
@@ -607,20 +633,11 @@
 
                 if (lastAddedId) {
                     const idToClear = lastAddedId;
-                    setTimeout(() => {
-                        if (lastAddedId === idToClear) lastAddedId = null;
-                    }, 900);
+                    setTimeout(() => { if (lastAddedId === idToClear) lastAddedId = null; }, 950);
                 }
             }
 
             renderChain();
-
-            const baseUrl = window.location.origin + window.location.pathname;
-            const participantUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}`;
-            const adminUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}&admin=1`;
-
-            renderQRCode('qr-public', participantUrl, 145);
-            renderQRCode('qr-admin', adminUrl, 200);
 
             function broadcastState() {
                 const payload = {
@@ -633,7 +650,6 @@
                 };
                 adminConnections.forEach(conn => { if (conn.open) conn.send(payload); });
                 mirrorConnections.forEach(conn => { if (conn.open) conn.send(payload); });
-                if (bc) bc.postMessage(payload);
             }
 
             const statusDot = document.getElementById('display-status-dot');
@@ -647,7 +663,12 @@
 
             function startPeer() {
                 peer = new Peer(roomId, { debug: 0 });
-                peer.on('open', id => setStatus(true, `Кімната активна • ${id}`));
+                peer.on('open', id => {
+                    roomId = id;
+                    localStorage.setItem(STORAGE_KEYS.ROOM_ID, roomId);
+                    refreshQRCodes(roomId);
+                    setStatus(true, `Кімната активна • ${roomId}`);
+                });
 
                 peer.on('connection', conn => {
                     conn.on('data', data => {
@@ -724,6 +745,7 @@
                     if (err.type === 'unavailable-id') {
                         roomId = generateRoomId();
                         localStorage.setItem(STORAGE_KEYS.ROOM_ID, roomId);
+                        refreshQRCodes(roomId);
                         setTimeout(startPeer, 1200);
                     } else {
                         setTimeout(() => { if (peer && peer.disconnected) peer.reconnect(); }, 3000);
@@ -739,11 +761,8 @@
             document.getElementById('view-display').classList.remove('hidden');
             startSparklesCanvas();
 
-            const baseUrl = window.location.origin + window.location.pathname;
-            const participantUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}`;
-            const adminUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}&admin=1`;
-            renderQRCode('qr-public', participantUrl, 145);
-            renderQRCode('qr-admin', adminUrl, 200);
+            renderQRCode('qr-public', buildRoomUrl(roomId), 145);
+            renderQRCode('qr-admin', buildRoomUrl(roomId, { admin: '1' }), 200);
 
             const statusDot = document.getElementById('display-status-dot');
             const statusText = document.getElementById('display-status-text');
@@ -752,6 +771,7 @@
             const emptyHint = document.getElementById('empty-chain-hint');
 
             let knownIds = new Set();
+            let initialized = false;
 
             function applyState(state) {
                 if (state.title) titleEl.textContent = state.title;
@@ -762,19 +782,24 @@
                     track.innerHTML = '';
                     emptyHint.classList.remove('hidden');
                     knownIds.clear();
+                    initialized = true;
                     return;
                 }
 
                 emptyHint.classList.add('hidden');
-                const freshId = state.lastAddedId || items.find(i => !knownIds.has(i.id))?.id || null;
+                const freshId = initialized
+                    ? (state.lastAddedId || items.find(i => !knownIds.has(i.id))?.id || null)
+                    : null;
                 knownIds = new Set(items.map(i => i.id));
+                initialized = true;
 
-                const cardsHTML = items.map(it => createCardHTML(it, it.id === freshId)).join('');
-                if (items.length > 6) {
-                    const dupHTML = items.map(it => createCardHTML(it, false)).join('');
+                const total = items.length;
+                const cardsHTML = items.map((it, i) => createCardHTML(it, it.id === freshId, getWaveOffset(i, total))).join('');
+                if (total > 6) {
+                    const dupHTML = items.map((it, i) => createCardHTML(it, false, getWaveOffset(i, total))).join('');
                     track.innerHTML = cardsHTML + dupHTML;
                     track.className = 'chain-track-animated flex items-start gap-6 sm:gap-8 px-3';
-                    track.style.setProperty('--marquee-duration', Math.max(25, items.length * 4.5) + 's');
+                    track.style.setProperty('--marquee-duration', Math.max(25, total * 4.5) + 's');
                 } else {
                     track.innerHTML = cardsHTML;
                     track.className = 'flex items-start justify-center gap-6 sm:gap-8 px-6';
@@ -893,9 +918,8 @@
             document.getElementById('view-admin').classList.remove('hidden');
             document.getElementById('admin-room-id').textContent = roomId;
 
-            const baseUrl = window.location.origin + window.location.pathname;
-            const displayUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}&display=1`;
-            const joinUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}`;
+            const displayUrl = buildRoomUrl(roomId, { display: '1' });
+            const joinUrl = buildRoomUrl(roomId);
 
             document.getElementById('btn-copy-display-url').addEventListener('click', () => {
                 copyText(displayUrl, 'Посилання на екран скопійовано!');
